@@ -90,8 +90,9 @@ export default function RootLayout({
       <head>
         {/* Google Analytics */}
         <Script
-          defer src="https://cloud.umami.is/script.js"
-          data-website-id="1aa7dc45-d2cc-4231-879b-98f0d66651b0" 
+          strategy="afterInteractive"
+          src="https://cloud.umami.is/script.js"
+          data-website-id="1aa7dc45-d2cc-4231-879b-98f0d66651b0"
         />
         <Script
           strategy="afterInteractive"
@@ -138,7 +139,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased flex flex-col min-h-screen w-screen overflow-x-hidden`}
+        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased flex flex-col min-h-screen w-full overflow-x-clip`}
       >
         <ThemeProvider
           attribute="class"

@@ -1,25 +1,53 @@
 "use client";
 
-import Cal from "@calcom/embed-react";
-import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import { CAL_INLINE_CONFIG, configureCalUi, DEFAULT_CAL_LINK, watchCalThemeChanges } from "@/lib/cal";
 import { Calendar, Clock, ShieldCheck, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 
+const Cal = dynamic(() => import("@calcom/embed-react"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+      <span className="animate-pulse">Loading scheduling calendar...</span>
+    </div>
+  ),
+});
+
 export default function CalInline() {
-  const [mounted, setMounted] = useState(false);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    setMounted(true);
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "350px" },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!shouldLoad) return;
     void configureCalUi();
     const stopWatching = watchCalThemeChanges();
     return () => stopWatching();
-  }, []);
+  }, [shouldLoad]);
 
   return (
-    <section className="relative py-24 overflow-hidden bg-background">
+    <section ref={sectionRef} className="relative py-24 overflow-hidden bg-background">
       {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[800px] rounded-full bg-primary/10 blur-[120px] opacity-60 dark:opacity-40" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[800px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(9,75,240,0.14)_0%,transparent_70%)] opacity-80 dark:opacity-60" />
 
       <div className="container relative mx-auto px-4 sm:px-6 lg:px-8 z-10 max-w-[950px]">
         {/* Section Header */}
@@ -73,7 +101,7 @@ export default function CalInline() {
           className="relative mx-auto rounded-3xl border border-border/80 dark:border-white/10 bg-card/70 dark:bg-[#0c1322]/90 backdrop-blur-xl shadow-2xl dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] overflow-hidden p-2 sm:p-3"
         >
           <div className="w-full h-[540px] sm:h-[580px] rounded-2xl overflow-hidden">
-            {mounted ? (
+            {shouldLoad ? (
               <Cal
                 calLink={DEFAULT_CAL_LINK}
                 style={{ width: "100%", height: "100%", overflow: "auto" }}

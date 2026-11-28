@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Calendar, CheckCircle2 } from "lucide-react";
@@ -36,10 +37,11 @@ export default function PageHero({
   buttons
 }: PageHeroProps) {
   useEffect(() => {
+    if (buttons?.primary?.action !== "modal") return;
     void configureCalUi();
     const stopWatching = watchCalThemeChanges();
     return () => stopWatching();
-  }, []);
+  }, [buttons?.primary?.action]);
 
   const isCenter = align === "center";
 
@@ -48,10 +50,13 @@ export default function PageHero({
       {/* Background Image & Overlay */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-slate-900/70 z-10" />
-        <img
+        <Image
           src={bgImage}
           alt="Background"
-          className="w-full h-full object-cover"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
       </div>
 

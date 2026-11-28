@@ -32,8 +32,8 @@ export default function CTASection({
       <div className="bg-slate-950 rounded-3xl p-12 md:p-20 text-center relative overflow-hidden shadow-2xl text-white">
         {/* Background Gradients */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-          <div className="absolute top-[-50%] left-[-20%] w-[80%] h-[80%] bg-primary/20 blur-3xl rounded-full animate-blob"></div>
-          <div className="absolute bottom-[-50%] right-[-20%] w-[80%] h-[80%] bg-purple-600/20 blur-3xl rounded-full animate-blob animation-delay-2000"></div>
+          <div className="absolute top-[-50%] left-[-20%] w-[80%] h-[80%] rounded-full bg-[radial-gradient(circle,rgba(9,75,240,0.24)_0%,transparent_70%)]"></div>
+          <div className="absolute bottom-[-50%] right-[-20%] w-[80%] h-[80%] rounded-full bg-[radial-gradient(circle,rgba(147,51,234,0.22)_0%,transparent_70%)]"></div>
         </div>
 
         <div className="relative z-10 max-w-3xl mx-auto">

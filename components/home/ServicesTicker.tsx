@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "motion/react";
 import {
   MdRestaurant,
   MdContentCut,
@@ -41,11 +40,7 @@ const ServicesTicker: React.FC = () => {
 
   return (
     <div className="relative overflow-hidden border-y border-blue-600/20 bg-blue-600/[0.08] py-3.5">
-      <motion.div
-        className="flex w-max gap-12"
-        animate={{ x: ["0%", "-50%"] }}
-        transition={{ duration: 35, ease: "linear", repeat: Infinity }}
-      >
+      <div className="flex w-max gap-12 will-change-transform animate-[ticker-scroll_35s_linear_infinite]">
         {items.map((item, index) => {
           const Icon = item.icon;
           return (
@@ -58,7 +53,7 @@ const ServicesTicker: React.FC = () => {
             </div>
           );
         })}
-      </motion.div>
+      </div>
     </div>
   );
 };

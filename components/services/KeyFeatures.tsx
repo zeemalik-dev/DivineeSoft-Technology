@@ -18,8 +18,8 @@ export default function KeyFeatures({ features, serviceTitle }: KeyFeaturesProps
   return (
     <section className="py-24 relative overflow-hidden bg-muted">
       {/* Background Elements */}
-      <div className="absolute -top-24 -right-24 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] opacity-100 pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] opacity-100 pointer-events-none" />
+      <div className="absolute -top-24 -right-24 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(9,75,240,0.22)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute -bottom-24 -left-24 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(9,75,240,0.22)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="bg-background rounded-[2.5rem] shadow-2xl border border-border p-8 md:p-16 relative overflow-hidden">

@@ -51,13 +51,14 @@ export default function Header() {
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
-    if (latest > previous && latest > 140) {
-      setHidden(true);
-      setServicesDropdownOpen(false);
-    } else {
-      setHidden(false);
+    const nextHidden = latest > previous && latest > 140;
+    const nextScrolled = latest > 32;
+
+    if (nextHidden) {
+      setServicesDropdownOpen((prev) => (prev ? false : prev));
     }
-    setScrolled(latest > 32);
+    setHidden((prev) => (prev === nextHidden ? prev : nextHidden));
+    setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
   });
 
   const handleDropdownEnter = () => {
@@ -99,7 +100,7 @@ export default function Header() {
         animate={hidden ? "hidden" : "visible"}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300",
+          "fixed top-0 left-0 right-0 z-50 w-full transition-[background-color,box-shadow,border-color] duration-300",
           scrolled
             ? "bg-background/85 backdrop-blur-xl shadow-lg shadow-black/5 dark:shadow-black/30 border-b border-border/80"
             : "bg-background/40 backdrop-blur-md border-b border-transparent"

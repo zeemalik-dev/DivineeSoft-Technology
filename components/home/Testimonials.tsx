@@ -63,6 +63,10 @@ export default function Testimonials() {
     onSelect();
     emblaApi.on("select", onSelect);
     emblaApi.on("reInit", onSelect);
+    return () => {
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", onSelect);
+    };
   }, [emblaApi, onSelect]);
 
   return (
@@ -116,12 +120,8 @@ export default function Testimonials() {
         <div className="overflow-hidden" ref={emblaRef}>
           <div className="flex -ml-8 py-4"> {/* Negative margin to handle gap */}
             {testimonials.map((testimonial, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
                 className="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] pl-8 min-w-0" // Slide width & padding for gap
               >
                 <div className="bg-card text-card-foreground p-10 rounded-2xl shadow-sm border border-border/50 hover:shadow-md transition-all relative flex flex-col justify-between h-full min-h-[320px]">
@@ -141,7 +141,7 @@ export default function Testimonials() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

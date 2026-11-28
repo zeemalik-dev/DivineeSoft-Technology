@@ -144,20 +144,29 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   * {
     @apply border-border outline-ring/50;
-    scroll-behavior: smooth;
   }
 
   body {
     @apply bg-background text-foreground;
+    position: relative;
   }
 
-  .dark body {
+  .dark body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transform: translateZ(0);
     background-image:
       radial-gradient(at 0% 0%, rgba(9, 75, 240, 0.08) 0px, transparent 60%),
       radial-gradient(at 100% 100%, rgba(52, 227, 160, 0.04) 0px, transparent 60%);
-    background-attachment: fixed;
   }
 
   ::-webkit-scrollbar {
@@ -180,5 +189,23 @@
 
   .font-terminal {
     font-family: var(--font-mono), ui-monospace, monospace;
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
   }
 }

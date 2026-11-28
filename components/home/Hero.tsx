@@ -20,12 +20,6 @@ function TypingText({ words }: { words: string[] }) {
   const [wordIndex, setWordIndex] = useState(0);
   const [text, setText] = useState(words[0]);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [showCursor, setShowCursor] = useState(true);
-
-  useEffect(() => {
-    const blinkTimer = setInterval(() => setShowCursor((p) => !p), 500);
-    return () => clearInterval(blinkTimer);
-  }, []);
 
   useEffect(() => {
     const currentWord = words[wordIndex];
@@ -51,10 +45,7 @@ function TypingText({ words }: { words: string[] }) {
   return (
     <span className="inline-flex items-center font-semibold text-[#34E3A0]">
       {text}
-      <span
-        className="ml-0.5 inline-block h-[1.05em] w-0.5 bg-[#34E3A0]"
-        style={{ opacity: showCursor ? 1 : 0 }}
-      />
+      <span className="ml-0.5 inline-block h-[1.05em] w-0.5 bg-[#34E3A0] animate-[cursor-blink_1s_linear_infinite]" />
     </span>
   );
 }

@@ -1,5 +1,3 @@
-import { getCalApi } from "@calcom/embed-react";
-
 export const DEFAULT_CAL_LINK =
   process.env.NEXT_PUBLIC_CAL_LINK || "divineesoft-digital/30min";
 
@@ -27,6 +25,7 @@ export function getCalThemeStyles() {
 
 export async function configureCalUi() {
   try {
+    const { getCalApi } = await import("@calcom/embed-react");
     const cal = await getCalApi({});
     const isDark = typeof document !== "undefined" && document.documentElement.classList.contains("dark");
     cal("ui", {
