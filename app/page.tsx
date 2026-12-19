@@ -9,6 +9,10 @@ import TechTrust from "@/components/home/TechTrust";
 import FAQ from "@/components/home/FAQ";
 import BlogPreview from "@/components/home/BlogPreview";
 import CalInline from "@/components/CalInline";
+import TrustMarquee from "@/components/home/TrustMarquee";
+import ImpactBand from "@/components/home/ImpactBand";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
+import MidCTA from "@/components/home/MidCTA";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -31,11 +35,15 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       <Hero />
+      <TrustMarquee />
+      <ImpactBand />
+      <ServicesSection />
+      <SelectedWork />
+      <MidCTA />
       <LiveProductsStrip />
       <IndustriesSection />
-      <SelectedWork />
+      <WhyChooseUs />
       <HowWeWork />
-      <ServicesSection />
       <PartnershipSection />
       <TechTrust />
       <FAQ />

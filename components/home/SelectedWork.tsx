@@ -25,6 +25,19 @@ const featured = FEATURED_SLUGS.map((slug) =>
   projects.find((p) => p.id === slug)
 ).filter(Boolean) as (typeof projects)[0][];
 
+// Headline proof shown on each card (facts taken from project data)
+const HIGHLIGHTS: Record<string, { value: string; label: string }> = {
+  kutagjej: { value: "Web + iOS", label: "Nationwide · Albania" },
+  "ai-dispatching-app": { value: "Voice AI", label: "Live SaaS command center" },
+  petroqwiq: { value: "iOS + Android", label: "Live tanker tracking" },
+  "wilan-learn": { value: "Africa-wide", label: "Leadership learning app" },
+  "escroc-app": { value: "FinTech", label: "Escrow & wallet platform" },
+  "yopii-app": { value: "Google Play", label: "Social commerce & video" },
+  "barberz-link": { value: "50 US States", label: "Barber industry network" },
+  "cosmo-link": { value: "50 US States", label: "Beauty pro ecosystem" },
+  sariea: { value: "5.0 ★", label: "App Store rating" },
+};
+
 const CATEGORY_COLORS: Record<string, string> = {
   "App Development": "bg-blue-500/10 text-blue-400 border-blue-500/20",
   "Web Development": "bg-purple-500/10 text-purple-400 border-purple-500/20",
@@ -76,7 +89,7 @@ export default function SelectedWork() {
               Selected work
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground">
-              Real platforms. Live in the App Stores.
+              Real platforms. Real users. Live today.
             </h2>
           </div>
 
@@ -129,7 +142,25 @@ export default function SelectedWork() {
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                       sizes="(max-width: 640px) 100vw,(max-width:1024px) 50vw, 33vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                    {HIGHLIGHTS[project.id] && (
+                      <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3">
+                        <div>
+                          <div className="text-xl font-black leading-none text-white">
+                            {HIGHLIGHTS[project.id].value}
+                          </div>
+                          <div className="mt-1 text-[11px] font-medium text-white/75">
+                            {HIGHLIGHTS[project.id].label}
+                          </div>
+                        </div>
+                        {(project.links?.appStore || project.links?.playStore || project.links?.website) && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/20 backdrop-blur-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#34E3A0] animate-pulse" />
+                            Live
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   {/* Content */}

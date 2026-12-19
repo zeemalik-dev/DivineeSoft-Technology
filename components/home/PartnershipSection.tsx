@@ -52,7 +52,7 @@ export default function PartnershipSection() {
             transition={{ duration: 0.6 }}
           >
             <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">
-              Partnership Program
+              Engagement models
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground mb-5">
               Your idea deserves a{" "}
@@ -80,7 +80,7 @@ export default function PartnershipSection() {
                   { label: "Systems managed", value: "4+" },
                   { label: "Uptime", value: "24/7" },
                   { label: "Years active", value: "4+" },
-                  { label: "Countries", value: "50 US states" },
+                  { label: "Coverage", value: "50 US states" },
                 ].map((item) => (
                   <div key={item.label}>
                     <div className="text-xl font-black text-foreground">{item.value}</div>

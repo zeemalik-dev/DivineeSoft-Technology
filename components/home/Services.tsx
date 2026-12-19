@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Calculator } from "lucide-react";
+import { ArrowRight, Calculator, Smartphone, Globe, Bot, Cloud } from "lucide-react";
 import { openCalModal } from "@/lib/cal";
 
 const SERVICES_REDESIGNED = [
@@ -10,28 +10,28 @@ const SERVICES_REDESIGNED = [
     id: "app-development",
     title: "Mobile Apps",
     desc: "iOS & Android, Flutter, React Native. Live in both App Stores.",
-    icon: "📱",
+    icon: Smartphone,
     tech: ["Flutter", "React Native", "Swift", "Kotlin"],
   },
   {
     id: "saas-development",
     title: "Web & SaaS Platforms",
     desc: "Multi-tenant SaaS, marketplaces, and production-grade web platforms.",
-    icon: "🌐",
+    icon: Globe,
     tech: ["Next.js", "Node.js", "PostgreSQL", "Stripe"],
   },
   {
     id: "ai-services",
     title: "AI & Automation",
     desc: "Voice agents, chatbots, document processors, and AI integrations.",
-    icon: "🤖",
+    icon: Bot,
     tech: ["OpenAI", "Vapi", "LangChain", "FastAPI"],
   },
   {
     id: "cloud-solutions",
     title: "Cloud & DevOps",
     desc: "AWS / GCP infrastructure, CI/CD pipelines, 24/7 monitoring.",
-    icon: "☁️",
+    icon: Cloud,
     tech: ["AWS", "Docker", "Kubernetes", "Terraform"],
   },
 ];
@@ -68,7 +68,9 @@ export default function ServicesSection() {
                 href={`/services/${svc.id}`}
                 className="group block rounded-2xl border border-border bg-card hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 p-6 h-full transition-all duration-300"
               >
-                <div className="text-3xl mb-4">{svc.icon}</div>
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-blue-600 text-white shadow-lg shadow-primary/25 group-hover:scale-110 transition-transform duration-300">
+                  <svc.icon size={22} />
+                </div>
                 <h3 className="font-bold text-foreground text-base mb-2 group-hover:text-primary transition-colors">
                   {svc.title}
                 </h3>

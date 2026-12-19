@@ -172,7 +172,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-[92vh] overflow-hidden bg-background py-20 pt-28 md:pt-32 flex items-center">
+    <section className="relative min-h-[92vh] overflow-hidden bg-background py-20 pt-28 md:pt-40 flex items-center">
       {/* Subtle architectural grid */}
       <div
         className="absolute inset-0 dark:opacity-100 opacity-50 pointer-events-none"

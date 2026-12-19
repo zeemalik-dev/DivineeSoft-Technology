@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Cpu } from "lucide-react";
 
 interface ServiceOverviewProps {
   service: {
@@ -12,55 +12,72 @@ interface ServiceOverviewProps {
   };
 }
 
+const INCLUDED = [
+  "Weekly live demos and staging builds",
+  "Direct Slack / WhatsApp access to your engineers",
+  "100% code and IP ownership from day one",
+  "Launch support plus 24/7 monitoring options",
+];
+
 export default function ServiceOverview({ service }: ServiceOverviewProps) {
   return (
-    <section className="py-20 container mx-auto px-6">
-      <div className="grid lg:grid-cols-2 gap-16 items-start">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className="prose prose-lg max-w-none text-muted-foreground"
-        >
-          <h2 className="text-3xl font-bold text-foreground mb-6">Overview</h2>
-          <p className="text-lg leading-relaxed mb-8">{service.details}</p>
+    <section className="bg-background py-20">
+      <div className="container mx-auto max-w-7xl px-5">
+        <div className="grid items-start gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-primary">Overview</p>
+            <h2 className="mb-6 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+              How we approach {service.title.toLowerCase()}
+            </h2>
+            <p className="mb-10 text-lg leading-relaxed text-muted-foreground">{service.details}</p>
 
-          <div className="bg-card p-8 rounded-2xl border border-border shadow-sm">
-            <h3 className="text-xl font-bold text-foreground mb-4">Why Choose Our {service.title}?</h3>
-            <ul className="space-y-4">
-              {[
-                "Proven track record of success",
-                "Dedicated team of experts",
-                "Customized strategies for your business",
-                "Transparent reporting and analytics"
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-primary shrink-0 mt-0.5" />
-                  <span className="text-muted-foreground">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </motion.div>
+            <div className="rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/10 via-card to-[#34E3A0]/10 p-7">
+              <h3 className="mb-5 text-lg font-bold text-foreground">
+                Included with every {service.title.toLowerCase()} project
+              </h3>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {INCLUDED.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-foreground/90">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#34E3A0]" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
 
-        {/* Tech Stack */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-        >
-          <h3 className="text-2xl font-bold text-foreground mb-8">Technologies We Use</h3>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {service.techStack?.map((tech, i) => (
-              <div
-                key={i}
-                className="bg-card p-4 rounded-xl border border-border shadow-sm flex items-center justify-center text-center font-medium text-muted-foreground hover:border-primary/50 hover:shadow-md transition-all"
-              >
-                {tech}
+          {service.techStack && service.techStack.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="rounded-3xl border border-border bg-card p-7 shadow-xl shadow-black/5 lg:sticky lg:top-32"
+            >
+              <div className="mb-6 flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Cpu size={20} />
+                </div>
+                <h3 className="text-xl font-bold text-foreground">Technologies we use</h3>
               </div>
-            ))}
-          </div>
-        </motion.div>
+              <div className="flex flex-wrap gap-2.5">
+                {service.techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </div>
       </div>
     </section>
   );

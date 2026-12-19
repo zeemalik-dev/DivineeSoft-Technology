@@ -5,6 +5,8 @@ import { ownProducts } from "@/lib/data/products";
 import { buildMetadata } from "@/lib/seo";
 import { FadeIn } from "@/components/ui/MotionPrimitives";
 import ProductShowcaseSlider from "@/components/products/ProductShowcaseSlider";
+import PageHero from "@/components/ui/PageHero";
+import CTASection from "@/components/ui/CTASection";
 
 export const metadata: Metadata = buildMetadata({
   title: "Product Lab",
@@ -18,26 +20,27 @@ export const metadata: Metadata = buildMetadata({
 export default function ProductsPage() {
   return (
     <main className="min-h-screen bg-background">
-      {/* Hero */}
-      <section className="pt-32 pb-16 bg-[#06070F] border-b border-border">
-        <div className="container mx-auto px-5 max-w-7xl text-center">
-          <FadeIn>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#34E3A0] mb-3">
-              Product Lab · Our 2 Own Platforms
-            </p>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-5">
-              We run these products every day.
-            </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-              BarberzHub and GYM Pro are built, owned, and operated by DivineeSoft Technologies. Browse every live screen below.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
+      <PageHero
+        breadcrumbs={[{ label: "Products" }]}
+        eyebrow="Product lab · our own platforms"
+        title={
+          <>
+            We don&apos;t just build products.{" "}
+            <span className="bg-gradient-to-r from-primary via-blue-400 to-[#34E3A0] bg-clip-text text-transparent">
+              We run them every day.
+            </span>
+          </>
+        }
+        subtitle="BarberzHub and GYM Pro are built, owned, and operated by DivineeSoft Technologies. Browse every live screen below, then imagine yours."
+        buttons={{
+          primary: { text: "Request a demo account", href: "/contact" },
+          secondary: { text: "See client work", href: "/work" },
+        }}
+      />
 
       {/* Products */}
       <section className="py-20">
-        <div className="container mx-auto px-5 max-w-7xl space-y-24">
+        <div className="container mx-auto px-5 max-w-7xl space-y-28">
           {ownProducts.map((product, i) => (
             <FadeIn key={product.id} delay={0.05}>
               <div
@@ -113,25 +116,11 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* Demo request CTA */}
-      <section className="py-16 bg-muted/30 border-t border-border">
-        <FadeIn>
-          <div className="container mx-auto px-5 max-w-3xl text-center">
-            <h3 className="text-2xl font-extrabold text-foreground mb-3">
-              Want to try a live demo account?
-            </h3>
-            <p className="text-muted-foreground mb-6">
-              Request access to GYM Pro or BarberzHub and test the full platform firsthand.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white hover:bg-primary/90 shadow-lg shadow-primary/20 transition-colors"
-            >
-              Request a demo account
-            </Link>
-          </div>
-        </FadeIn>
-      </section>
+      <CTASection
+        eyebrow="Want to try it yourself?"
+        title="Request a demo account, or let's build your product next."
+        description="Test GYM Pro or BarberzHub firsthand, or book a free call to talk through your own platform."
+      />
     </main>
   );
 }

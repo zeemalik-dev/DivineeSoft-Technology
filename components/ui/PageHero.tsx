@@ -1,20 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { Calendar, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Calendar, ChevronRight } from "lucide-react";
 import { useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { configureCalUi, DEFAULT_CAL_LINK, openCalModal, watchCalThemeChanges } from "@/lib/cal";
+import { STATS } from "@/lib/data/stats";
+
+type Crumb = { label: string; href?: string };
 
 interface PageHeroProps {
   title: React.ReactNode;
   subtitle?: string;
-  bgImage?: string;
+  eyebrow?: string;
   align?: "center" | "left";
+  /** Show the standard proof strip (live products, countries, rating, years) */
   showBadge?: boolean;
+  /** Custom stats strip; overrides the standard proof strip */
+  stats?: { value: string; label: string }[];
+  breadcrumbs?: Crumb[];
   buttons?: {
     primary?: {
       text: string;
@@ -26,15 +31,32 @@ interface PageHeroProps {
       href: string;
     };
   } | null;
+  children?: React.ReactNode;
 }
+
+const DEFAULT_STATS = [
+  { value: `${STATS.liveApps}+`, label: "Live products" },
+  { value: `${STATS.countries}+`, label: "Countries reached" },
+  { value: `${STATS.appStoreRating}★`, label: "App Store rating" },
+  { value: "100%", label: "Code ownership" },
+];
+
+const fade = (delay: number) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
+});
 
 export default function PageHero({
   title,
   subtitle,
-  bgImage = "/mainBg.jpeg",
+  eyebrow,
   align = "center",
   showBadge = false,
-  buttons
+  stats,
+  breadcrumbs,
+  buttons,
+  children,
 }: PageHeroProps) {
   useEffect(() => {
     if (buttons?.primary?.action !== "modal") return;
@@ -44,59 +66,83 @@ export default function PageHero({
   }, [buttons?.primary?.action]);
 
   const isCenter = align === "center";
+  const strip = stats ?? (showBadge ? DEFAULT_STATS : null);
 
   return (
-    <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden pt-20">
-      {/* Background Image & Overlay */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-slate-900/70 z-10" />
-        <Image
-          src={bgImage}
-          alt="Background"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
+    <section className="relative overflow-hidden border-b border-border bg-background pt-12 pb-16 md:pt-16 md:pb-20">
+      {/* Grid backdrop */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-50 dark:opacity-100"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right,rgba(9,75,240,0.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(9,75,240,0.06) 1px,transparent 1px)",
+          backgroundSize: "48px 48px",
+          maskImage: "radial-gradient(ellipse 80% 80% at 50% 30%, black, transparent)",
+          WebkitMaskImage: "radial-gradient(ellipse 80% 80% at 50% 30%, black, transparent)",
+        }}
+      />
+      {/* Glows */}
+      <div className="pointer-events-none absolute -left-32 -top-24 h-[420px] w-[420px] rounded-full bg-primary/12 blur-3xl" />
+      <div className="pointer-events-none absolute -right-32 top-10 h-[360px] w-[360px] rounded-full bg-[#34E3A0]/10 blur-3xl" />
 
-      <div className="container mx-auto px-6 relative z-10 pb-10">
-        <div className={cn(
-          "flex flex-col mx-auto",
-          isCenter ? "items-center text-center max-w-5xl" : "items-start text-left max-w-4xl"
-        )}>
-          {showBadge && (
+      <div className="container relative z-10 mx-auto max-w-7xl px-5">
+        <div
+          className={cn(
+            "flex flex-col",
+            isCenter ? "mx-auto items-center text-center max-w-4xl" : "items-start text-left max-w-4xl"
+          )}
+        >
+          {breadcrumbs && breadcrumbs.length > 0 && (
+            <motion.nav {...fade(0)} aria-label="Breadcrumb" className="mb-6">
+              <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                <li>
+                  <Link href="/" className="hover:text-primary transition-colors">
+                    Home
+                  </Link>
+                </li>
+                {breadcrumbs.map((c) => (
+                  <li key={c.label} className="flex items-center gap-1.5">
+                    <ChevronRight size={12} className="opacity-60" />
+                    {c.href ? (
+                      <Link href={c.href} className="hover:text-primary transition-colors">
+                        {c.label}
+                      </Link>
+                    ) : (
+                      <span className="text-foreground">{c.label}</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </motion.nav>
+          )}
+
+          {eyebrow && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-blue-300 text-sm font-medium mb-8 border border-blue-500/20"
+              {...fade(0.05)}
+              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-primary/25 bg-primary/8 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary"
             >
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34E3A0] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34E3A0]" />
               </span>
-              #1 Digital Agency in Pakistan
+              {eyebrow}
             </motion.div>
           )}
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-[clamp(2rem,6vw,5.2rem)] font-bold text-white mb-8 tracking-tight leading-tight"
+            {...fade(0.1)}
+            className="mb-6 text-[clamp(2.2rem,5vw,4.25rem)] font-extrabold leading-[1.05] tracking-tight text-foreground"
           >
             {title}
           </motion.h1>
 
           {subtitle && (
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              {...fade(0.18)}
               className={cn(
-                "text-xl text-slate-200 mb-12 leading-relaxed",
-                isCenter ? "max-w-2xl" : "max-w-3xl"
+                "text-base sm:text-xl leading-relaxed text-muted-foreground",
+                isCenter ? "max-w-2xl" : "max-w-3xl",
+                buttons || strip ? "mb-10" : ""
               )}
             >
               {subtitle}
@@ -105,49 +151,65 @@ export default function PageHero({
 
           {buttons && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
+              {...fade(0.26)}
+              className={cn("flex w-full flex-col gap-3 sm:w-auto sm:flex-row", isCenter && "sm:justify-center")}
             >
-              {buttons.primary && (
-                <Button
-                  size="lg"
-                  className="bg-secondary hover:bg-secondary/90 text-secondary-foreground rounded-full px-8 h-12 md:h-14 text-base md:text-lg shadow-lg shadow-secondary/20"
-                  onClick={async () => {
-                    if (buttons.primary?.action === "modal") {
-                      await openCalModal(DEFAULT_CAL_LINK);
-                    }
-                  }}
-                  asChild={buttons.primary.action !== "modal"}
-                >
-                  {buttons.primary.action !== "modal" && buttons.primary.href ? (
-                    <Link href={buttons.primary.href}>{buttons.primary.text}</Link>
-                  ) : (
-                    <span>{buttons.primary.text} <Calendar className="ml-2 w-5 h-5" /></span>
-                  )}
-                </Button>
-              )}
+              {buttons.primary &&
+                (buttons.primary.action === "modal" || !buttons.primary.href ? (
+                  <button
+                    type="button"
+                    onClick={() => openCalModal(DEFAULT_CAL_LINK)}
+                    className="group inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-primary to-blue-600 px-7 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40"
+                  >
+                    <Calendar className="size-4" />
+                    {buttons.primary.text}
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  </button>
+                ) : (
+                  <Link
+                    href={buttons.primary.href}
+                    className="group inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-primary to-blue-600 px-7 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40"
+                  >
+                    {buttons.primary.text}
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                ))}
 
               {buttons.secondary && (
-                <Button asChild variant="outline" size="lg" className="rounded-full px-8 h-12 md:h-14 text-base md:text-lg border-white/20 hover:bg-white/10 text-white hover:text-white bg-transparent">
-                  <Link href={buttons.secondary.href}>{buttons.secondary.text}</Link>
-                </Button>
+                <Link
+                  href={buttons.secondary.href}
+                  className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-border bg-card/70 px-7 text-sm font-semibold text-foreground backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-muted"
+                >
+                  {buttons.secondary.text}
+                </Link>
               )}
             </motion.div>
           )}
 
-          {showBadge && (
+          {children}
+
+          {strip && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className={cn("mt-16 flex flex-wrap gap-8 text-sm font-medium text-muted-foreground", isCenter ? "justify-center" : "justify-start")}
+              {...fade(0.34)}
+              className={cn(
+                "mt-12 grid w-full grid-cols-2 overflow-hidden rounded-2xl border border-border bg-card/60 backdrop-blur-sm sm:grid-cols-4",
+                isCenter ? "max-w-3xl" : "max-w-4xl"
+              )}
             >
-              {["Verified Expert Team", "100% Client Satisfaction", "Award Winning Agency"].map((item, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-primary" />
-                  {item}
+              {strip.map((s, i) => (
+                <div
+                  key={s.label}
+                  className={cn(
+                    "px-4 py-5 text-center border-border",
+                    i % 2 === 1 && "border-l",
+                    i > 1 && "border-t sm:border-t-0",
+                    i > 0 && "sm:border-l"
+                  )}
+                >
+                  <div className="text-2xl sm:text-3xl font-black tracking-tight text-foreground tabular-nums">
+                    {s.value}
+                  </div>
+                  <div className="mt-1 text-xs font-medium text-muted-foreground">{s.label}</div>
                 </div>
               ))}
             </motion.div>

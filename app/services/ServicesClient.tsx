@@ -1,100 +1,66 @@
 "use client";
 
-import { services, processOverview } from "@/lib/data";
-import { projects } from "@/lib/data/projects";
-import Testimonials from "@/components/home/Testimonials";
-import Link from "next/link";
+import { services } from "@/lib/data";
 import CTASection from "@/components/ui/CTASection";
-
 import PageHero from "@/components/ui/PageHero";
 import ServiceCard from "@/components/services/ServiceCard";
-import ProjectCard from "@/components/services/ProjectCard";
-
-import { useState, useEffect } from "react";
+import HowWeWork from "@/components/home/HowWeWork";
+import SelectedWork from "@/components/home/SelectedWork";
+import TechTrust from "@/components/home/TechTrust";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
 
 export default function ServicesClient() {
-  const [featuredProjects, setFeaturedProjects] = useState(projects.slice(0, 3));
-
-  useEffect(() => {
-    // Randomize projects on client-side mount
-    const shuffled = [...projects].sort(() => 0.5 - Math.random());
-    setFeaturedProjects(shuffled.slice(0, 3));
-  }, []);
-
   return (
     <>
       <PageHero
-        title={<>Our <span className="text-primary">Services</span></>}
-        subtitle="We offer a comprehensive suite of digital solutions to help your business thrive in the modern age."
-        bgImage="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop"
-        align="center"
+        breadcrumbs={[{ label: "Services" }]}
+        eyebrow="What we do"
+        title={
+          <>
+            Engineering that ships.{" "}
+            <span className="bg-gradient-to-r from-primary via-blue-400 to-[#34E3A0] bg-clip-text text-transparent">
+              Products that last.
+            </span>
+          </>
+        }
+        subtitle="Mobile apps, web and SaaS platforms, AI automation, and cloud infrastructure, designed, built, launched, and run by one senior team."
+        buttons={{
+          primary: { text: "Book a free strategy call", action: "modal" },
+          secondary: { text: "Get an instant estimate", href: "/estimate" },
+        }}
+        showBadge
       />
 
-      <main className="pb-16 bg-muted min-h-screen">
-        <section className="container mx-auto px-6 py-12">
-          {/* Title content removed, keeping for grid */}
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((s, i) => (
-              <ServiceCard
-                key={s.id}
-                id={s.id}
-                title={s.title}
-                desc={s.desc}
-                icon={s.icon}
-                index={i}
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* Process Overview */}
-        <section className="py-20 bg-slate-950 text-white">
-          <div className="container mx-auto px-6">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Our Process</h2>
-              <p className="text-muted-foreground leading-relaxed">How we bring your vision to life.</p>
+      <main className="bg-background">
+        <section className="py-20">
+          <div className="container mx-auto max-w-7xl px-5">
+            <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-primary">
+                  Capabilities
+                </p>
+                <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+                  Everything you need to launch and grow.
+                </h2>
+              </div>
+              <p className="max-w-md text-muted-foreground">
+                Pick one service or bring us the whole product. Every engagement comes with weekly
+                demos and 100% code ownership.
+              </p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {processOverview.map((step, i) => (
-                <div key={i} className="relative">
-                  <div className="text-6xl font-bold text-white mb-4 opacity-90">{step.step}</div>
-                  <h3 className="text-xl font-bold mb-3 text-primary">{step.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{step.desc}</p>
-                </div>
+
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {services.map((s, i) => (
+                <ServiceCard key={s.id} id={s.id} title={s.title} desc={s.desc} icon={s.icon} index={i} />
               ))}
             </div>
           </div>
         </section>
 
-        {/* Featured Projects Section */}
-        <section className="py-20 bg-background">
-          <div className="container mx-auto px-6">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Featured Work</h2>
-              <p className="text-muted-foreground font-lg">Success stories from our portfolio.</p>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {featuredProjects.map((project, i) => (
-                <ProjectCard key={i} project={project} index={i} />
-              ))}
-            </div>
-
-            <div className="mt-12 text-center">
-              <Link
-                href="/case-studies"
-                className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-              >
-                View All Case Studies
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* Testimonials */}
-        <Testimonials />
-
+        <WhyChooseUs />
+        <HowWeWork />
+        <SelectedWork />
+        <TechTrust />
         <CTASection />
       </main>
     </>

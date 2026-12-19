@@ -19,6 +19,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // /case-studies duplicated /work; consolidate on /work for SEO
+      {
+        source: "/case-studies",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/case-studies/:slug",
+        destination: "/work/:slug",
+        permanent: true,
+      },
       {
         source: "/service",
         destination: "/services",

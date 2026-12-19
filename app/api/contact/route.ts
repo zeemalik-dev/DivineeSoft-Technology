@@ -1,10 +1,26 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
+// Escape user input before placing it in email HTML
+const esc = (v: unknown) =>
+  String(v ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { name, email, phone, company, service, message } = body;
+    const raw = (await request.json()) ?? {};
+    const name = esc(raw.name);
+    const email = esc(raw.email);
+    const phone = esc(raw.phone);
+    const company = esc(raw.company);
+    const service = esc(raw.service);
+    const message = esc(raw.message);
+    const budget = esc(raw.budget);
+    const timeline = esc(raw.timeline);
 
     // Validate request body
     if (!name || !email || !service || !message) {
@@ -36,9 +52,9 @@ export async function POST(request: Request) {
     await transporter.sendMail({
       from: sender,
       to: process.env.ADMIN_EMAIL,
-      replyTo: email,
-      subject: `New Inquiry from ${name} - ${service} | DivineeSoft Technology`,
-      text: `Service: ${service}\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nCompany: ${company}\n\nMessage:\n${message}`,
+      replyTo: String(raw.email),
+      subject: `New Inquiry from ${String(raw.name).slice(0, 80)} - ${String(raw.service).slice(0, 60)} | DivineeSoft Technology`,
+      text: `Service: ${raw.service}\nBudget: ${raw.budget || "-"}\nTimeline: ${raw.timeline || "-"}\nName: ${raw.name}\nEmail: ${raw.email}\nPhone: ${raw.phone || "-"}\nCompany: ${raw.company || "-"}\n\nMessage:\n${raw.message}`,
       html: `
             <!DOCTYPE html>
             <html>
@@ -83,6 +99,14 @@ export async function POST(request: Request) {
                     <span class="field-label">Service Interest</span>
                     <div class="field-value" style="color: #2563eb; font-weight: 700;">${service}</div>
                   </div>
+                  <div class="field-group">
+                    <span class="field-label">Budget</span>
+                    <div class="field-value">${budget || '<span style="color:#999">Not provided</span>'}</div>
+                  </div>
+                  <div class="field-group">
+                    <span class="field-label">Timeline</span>
+                    <div class="field-value">${timeline || '<span style="color:#999">Not provided</span>'}</div>
+                  </div>
                   <div class="message-box">
                     <span class="field-label" style="margin-bottom: 8px;">Message</span>
                     <div style="white-space: pre-wrap;">${message}</div>
@@ -103,9 +127,9 @@ export async function POST(request: Request) {
     // 2. Send User Confirmation
     await transporter.sendMail({
       from: sender,
-      to: email,
+      to: String(raw.email),
       subject: `We received your message! | ${process.env.NEXT_PUBLIC_COMPANY_NAME}`,
-      text: `Hi ${name},\n\nThank you for reaching out to ${process.env.NEXT_PUBLIC_COMPANY_NAME}. We have received your inquiry regarding ${service} and will get back to you shortly.\n\nBest regards,\nThe Team`,
+      text: `Hi ${raw.name},\n\nThank you for reaching out to ${process.env.NEXT_PUBLIC_COMPANY_NAME}. We have received your inquiry regarding ${raw.service} and will get back to you shortly.\n\nBest regards,\nThe Team`,
       html: `
             <!DOCTYPE html>
             <html>

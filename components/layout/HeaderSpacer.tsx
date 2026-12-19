@@ -11,5 +11,6 @@ export default function HeaderSpacer() {
     return null;
   }
 
-  return <div className="h-20 w-full" />;
+  // Extra room on md+ for the announcement bar above the nav row
+  return <div className="h-20 md:h-[116px] w-full" />;
 }

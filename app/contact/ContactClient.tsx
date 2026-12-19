@@ -9,129 +9,102 @@ import {
   MapPin,
   Clock,
   Phone,
+  MessageCircle,
+  ShieldCheck,
+  Loader2,
 } from "lucide-react";
 import { motion } from "framer-motion";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import CalInline from "@/components/CalInline";
+import PageHero from "@/components/ui/PageHero";
 
 const SERVICES = [
-  {
-    value: "web-development",
-    label: "Web Development",
-    description:
-      "Custom, high-performance websites built with modern technologies.",
-  },
-  {
-    value: "app-development",
-    label: "App Development",
-    description:
-      "Native and cross-platform mobile applications for iOS and Android.",
-  },
-  {
-    value: "ai-services",
-    label: "AI Development and Services",
-    description: "Intelligent solutions using machine learning and automation.",
-  },
-  {
-    value: "digital-marketing",
-    label: "Digital Marketing",
-    description: "Strategic marketing campaigns to grow your brand online.",
-  },
-  {
-    value: "seo",
-    label: "Search Engine Optimization",
-    description:
-      "Search Engine Optimization to improve visibility and organic traffic.",
-  },
-  {
-    value: "cloud-solutions",
-    label: "Cloud Solutions & DevOps",
-    description:
-      "Scalable cloud infrastructure, migration, and DevOps automation for modern businesses.",
-  },
-  {
-    value: "saas-product-development",
-    label: "SaaS Product Development",
-    description:
-      "End-to-end SaaS product design, development, and launch for startups and enterprises.",
-  },
+  "Mobile App Development",
+  "Web Development",
+  "SaaS Product Development",
+  "AI Development & Automation",
+  "Cloud Solutions & DevOps",
+  "SEO & Digital Marketing",
+  "Not sure yet",
 ];
 
+const BUDGETS = ["Under $10K", "$10K – $25K", "$25K – $50K", "$50K+", "Not sure yet"];
+const TIMELINES = ["ASAP", "Within 1–3 months", "3+ months", "Just exploring"];
+
+const NEXT_STEPS = [
+  { title: "We reply within 24 hours", desc: "A real engineer reads your brief, not a bot or a sales rep." },
+  { title: "Free 30-min strategy call", desc: "We clarify scope, recommend a stack, and flag risks early." },
+  { title: "Proposal & timeline", desc: "A clear scope, milestones, and price you can plan around." },
+];
+
+type Form = {
+  name: string;
+  email: string;
+  phone: string;
+  company: string;
+  service: string;
+  budget: string;
+  timeline: string;
+  message: string;
+};
+
+const EMPTY: Form = {
+  name: "",
+  email: "",
+  phone: "",
+  company: "",
+  service: "",
+  budget: "",
+  timeline: "",
+  message: "",
+};
+
 export default function ContactClient() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    company: "",
-    service: "",
-    message: "",
-  });
-
-  const [status, setStatus] = useState<
-    "idle" | "loading" | "success" | "error"
-  >("idle");
-
+  const [form, setForm] = useState<Form>(EMPTY);
+  const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [open, setOpen] = useState(false);
 
-  const validateForm = () =>
-    formData.name &&
-    formData.email &&
-    formData.phone &&
-    formData.company &&
-    formData.service &&
-    formData.message;
+  const set = (k: keyof Form, v: string) => {
+    setForm((f) => ({ ...f, [k]: v }));
+    if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));
+  };
+
+  const validate = () => {
+    const e: Partial<Record<keyof Form, string>> = {};
+    if (!form.name.trim()) e.name = "Please enter your name";
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) e.email = "Please enter a valid email";
+    if (!form.service) e.service = "Please choose a service";
+    if (form.message.trim().length < 10) e.message = "Tell us a little more (at least 10 characters)";
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (!validateForm()) {
-      setStatus("error");
-      return;
-    }
+    if (!validate()) return;
 
     setStatus("loading");
-
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(form),
       });
-
       if (!res.ok) throw new Error("Failed");
 
       setStatus("success");
       setOpen(true);
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        company: "",
-        service: "",
-        message: "",
-      });
-
+      setForm(EMPTY);
       setTimeout(() => {
         setOpen(false);
         setStatus("idle");
-      }, 3000);
+      }, 4000);
     } catch {
       setStatus("error");
     }
@@ -140,231 +113,182 @@ export default function ContactClient() {
   return (
     <>
       <main className="min-h-screen bg-background">
-        {/* HERO */}
-        <section className="bg-primary text-primary-foreground py-16 md:py-24">
-          <div className="container mx-auto px-4 max-w-3xl text-center">
-            <motion.h1
+        <PageHero
+          breadcrumbs={[{ label: "Contact" }]}
+          eyebrow="Replies within 24 hours"
+          title={
+            <>
+              Let&apos;s build something{" "}
+              <span className="bg-gradient-to-r from-primary via-blue-400 to-[#34E3A0] bg-clip-text text-transparent">
+                worth launching.
+              </span>
+            </>
+          }
+          subtitle="Tell us about your idea, your product, or the problem you need solved. You'll hear back from an engineer, not a sales script."
+        />
+
+        <section className="py-16 md:py-20">
+          <div className="container mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[0.85fr_1.15fr]">
+            {/* Left: info + next steps */}
+            <motion.aside
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-6xl font-bold mb-6 text-primary-foreground"
+              transition={{ duration: 0.5 }}
+              className="flex flex-col gap-6"
             >
-              Let’s Start a{" "}
-              <span className="text-white/90 decoration-4">Conversation</span>
-            </motion.h1>
-            <p className="text-lg md:text-xl text-primary-foreground/80">
-              Tell us about your idea and we’ll help bring it to life.
-            </p>
-          </div>
-        </section>
+              <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0636B8] via-primary to-[#0B1E66] p-8 text-white shadow-2xl shadow-primary/25">
+                <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border border-white/15" />
+                <h2 className="mb-6 text-xl font-bold">Reach us directly</h2>
+                <div className="space-y-5">
+                  <InfoItem icon={<Mail size={18} />} title="Email" value="info@divineesoft.com" link="mailto:info@divineesoft.com" />
+                  <InfoItem icon={<Phone size={18} />} title="Phone" value="+92 314 6256754" link="tel:+923146256754" />
+                  <InfoItem icon={<MessageCircle size={18} />} title="WhatsApp" value="Chat with our team" link="https://wa.me/+923146256754" external />
+                  <InfoItem icon={<MapPin size={18} />} title="Studio" value="Lahore, Pakistan · Serving US, UK & MENA" />
+                  <InfoItem icon={<Clock size={18} />} title="Response time" value="Within 24 hours" />
+                </div>
+              </div>
 
-        {/* CONTENT */}
-        <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid gap-10 lg:grid-cols-3 max-w-7xl mx-auto">
-            {/* CONTACT INFO */}
+              <div className="rounded-3xl border border-border bg-card p-8">
+                <h2 className="mb-6 text-lg font-bold text-foreground">What happens next</h2>
+                <ol className="relative space-y-6 border-l-2 border-dashed border-primary/30 pl-7">
+                  {NEXT_STEPS.map((s, i) => (
+                    <li key={s.title} className="relative">
+                      <span className="absolute -left-[2.35rem] flex h-7 w-7 items-center justify-center rounded-full bg-primary font-terminal text-xs font-bold text-white ring-4 ring-card">
+                        {i + 1}
+                      </span>
+                      <h3 className="font-semibold text-foreground">{s.title}</h3>
+                      <p className="mt-1 text-sm text-muted-foreground">{s.desc}</p>
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-7 flex items-center gap-2 rounded-xl bg-muted/60 px-4 py-3 text-xs font-medium text-muted-foreground">
+                  <ShieldCheck size={16} className="shrink-0 text-[#34E3A0]" />
+                  Your idea stays confidential. We sign an NDA on request.
+                </div>
+              </div>
+            </motion.aside>
+
+            {/* Right: form */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="lg:col-span-1"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="rounded-3xl border border-border bg-card p-6 shadow-xl shadow-black/5 sm:p-10"
             >
-              <div className="bg-secondary text-secondary-foreground p-8 rounded-2xl h-full shadow-lg flex flex-col justify-between">
-                <div className="space-y-8 divide-y divide-border/20">
-                  <h3 className="text-xl font-semibold pb-5">
-                    Contact Information
-                  </h3>
+              <h2 className="mb-1 text-2xl font-extrabold tracking-tight text-foreground">Tell us about your project</h2>
+              <p className="mb-8 text-sm text-muted-foreground">
+                Fields marked <span className="text-primary">*</span> are required. It takes about 2 minutes.
+              </p>
 
-                  <div className="pt-6 space-y-6">
-                    <InfoItem
-                      icon={<Mail className="text-white" size={"20px"} />}
-                      title="Email"
-                      value="info@divineesoft.com"
-                      link="mailto:info@divineesoft.com"
+              <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                <div className="grid gap-5 md:grid-cols-2">
+                  <Field label="Your name" required error={errors.name}>
+                    <input
+                      value={form.name}
+                      onChange={(e) => set("name", e.target.value)}
+                      autoComplete="name"
+                      placeholder="Jane Smith"
+                      className={inputCls(!!errors.name)}
                     />
-                    <InfoItem
-                      icon={<MapPin className="text-white " size={"20px"} />}
-                      title="Address"
-                      value="Lahore, Punjab Pakistan"
+                  </Field>
+                  <Field label="Work email" required error={errors.email}>
+                    <input
+                      type="email"
+                      value={form.email}
+                      onChange={(e) => set("email", e.target.value)}
+                      autoComplete="email"
+                      placeholder="jane@company.com"
+                      className={inputCls(!!errors.email)}
                     />
-                    <InfoItem
-                      icon={<Phone className="text-white" size={"20px"} />}
-                      title="Phone"
-                      value="+92 314 6256754"
-                      link="tel:+923146256754"
+                  </Field>
+                  <Field label="Phone / WhatsApp">
+                    <input
+                      type="tel"
+                      value={form.phone}
+                      onChange={(e) => set("phone", e.target.value)}
+                      autoComplete="tel"
+                      placeholder="+1 555 000 0000"
+                      className={inputCls(false)}
                     />
-                    <InfoItem
-                      icon={<Clock className="text-white" size={"20px"} />}
-                      title="Working Hours"
-                      value=" Available 24/7"
+                  </Field>
+                  <Field label="Company">
+                    <input
+                      value={form.company}
+                      onChange={(e) => set("company", e.target.value)}
+                      autoComplete="organization"
+                      placeholder="Company or project name"
+                      className={inputCls(false)}
                     />
-                  </div>
+                  </Field>
                 </div>
 
-                <p className="text-sm  mt-10 text-white">
-                  We usually respond within 24 hours.
-                </p>
-              </div>
-            </motion.div>
+                <Field group label="What do you need?" required error={errors.service}>
+                  <ChipGroup options={SERVICES} value={form.service} onChange={(v) => set("service", v)} />
+                </Field>
 
-            {/* FORM */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="lg:col-span-2"
-            >
-              <Card className="shadow-lg">
-                <CardContent className="p-8 md:px-10 py-6">
-                  <p className="text-muted-foreground mb-10 max-w-lg italic">
-                    Have questions or need support? Our team is ready to help.
-                    Drop us a message, and we&apos;ll get back to you shortly.
-                  </p>
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <Input
-                        placeholder="Your Name"
-                        value={formData.name}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            name: e.target.value,
-                          })
-                        }
-                        className="bg-background"
-                      />
-                      <Input
-                        type="email"
-                        placeholder="Email Address"
-                        value={formData.email}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            email: e.target.value,
-                          })
-                        }
-                        className="bg-background"
-                      />
-                    </div>
+                <div className="grid gap-6 md:grid-cols-2">
+                  <Field group label="Estimated budget">
+                    <ChipGroup options={BUDGETS} value={form.budget} onChange={(v) => set("budget", v)} />
+                  </Field>
+                  <Field group label="When do you want to start?">
+                    <ChipGroup options={TIMELINES} value={form.timeline} onChange={(v) => set("timeline", v)} />
+                  </Field>
+                </div>
 
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <Input
-                        type="tel"
-                        placeholder="Phone Number"
-                        value={formData.phone}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            phone: e.target.value,
-                          })
-                        }
-                        className="bg-background"
-                      />
-                      <Input
-                        placeholder="Company Name"
-                        value={formData.company}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            company: e.target.value,
-                          })
-                        }
-                        className="bg-background"
-                      />
-                    </div>
+                <Field label="Project details" required error={errors.message}>
+                  <textarea
+                    rows={6}
+                    value={form.message}
+                    onChange={(e) => set("message", e.target.value)}
+                    placeholder="What are you building, who is it for, and what does success look like?"
+                    className={`${inputCls(!!errors.message)} h-auto resize-none py-3`}
+                  />
+                </Field>
 
-                    <Select
-                      value={formData.service}
-                      onValueChange={(value) =>
-                        setFormData({
-                          ...formData,
-                          service: value,
-                        })
-                      }
-                    >
-                      <SelectTrigger className="h-12 text-left bg-background text-foreground border-input">
-                        <SelectValue placeholder="Select a Service" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-background text-foreground border-border">
-                        {SERVICES.map((s) => (
-                          <SelectItem
-                            key={s.value}
-                            value={s.value}
-                            className="focus:bg-accent focus:text-accent-foreground"
-                          >
-                            <div className="flex flex-col">
-                              <span className="font-medium">{s.label}</span>
-                              <span className="text-xs text-muted-foreground">
-                                {s.description}
-                              </span>
-                            </div>
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                {status === "error" && (
+                  <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-600 dark:text-red-400">
+                    <AlertCircle size={16} />
+                    Something went wrong sending your message. Please try again or email info@divineesoft.com.
+                  </div>
+                )}
 
-                    <Textarea
-                      rows={20}
-                      placeholder="Tell us about your project..."
-                      value={formData.message}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          message: e.target.value,
-                        })
-                      }
-                      className="bg-background h-40 resize-none"
-                    />
-
-                    <Button
-                      type="submit"
-                      disabled={status === "loading"}
-                      className="h-12 w-full sm:w-auto px-10 bg-secondary text-secondary-foreground hover:bg-secondary/90"
-                    >
-                      {status === "loading" ? "Sending..." : "Send Message"}
-                      <Send className="ml-2" size={18} />
-                    </Button>
-
-                    {status === "error" && (
-                      <div className="flex items-center gap-2 p-4 bg-red-50 text-red-600 rounded-lg">
-                        <AlertCircle size={16} />
-                        Please fill all fields correctly.
-                      </div>
+                <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <button
+                    type="submit"
+                    disabled={status === "loading"}
+                    className="group inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-blue-600 px-8 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40 disabled:opacity-70 sm:w-auto"
+                  >
+                    {status === "loading" ? (
+                      <>
+                        <Loader2 size={16} className="animate-spin" /> Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send my project brief
+                        <Send size={16} className="transition-transform group-hover:translate-x-0.5" />
+                      </>
                     )}
-                  </form>
-                </CardContent>
-              </Card>
+                  </button>
+                  <p className="text-xs text-muted-foreground">No spam. We only use your details to reply.</p>
+                </div>
+              </form>
             </motion.div>
           </div>
         </section>
 
-        {/* MAP SECTION */}
-        <section className="w-full h-100 bg-muted">
-          <iframe
-            title="DivineeSoft Technology Location"
-            width="100%"
-            height="100%"
-            frameBorder="0"
-            scrolling="no"
-            marginHeight={0}
-            marginWidth={0}
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d244129.36805879037!2d74.3343893!3d31.482940349999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190483e58107d9%3A0xc23abe6ccc7e2462!2sLahore%2C%20Pakistan!5e1!3m2!1sen!2s!4v1785352184260!5m2!1sen!2s"
-            loading="lazy" 
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="filter grayscale hover:grayscale-0 transition-all duration-300"
-          ></iframe>
-        </section>
-        {/* CAL.COM INLINE */}
         <CalInline />
       </main>
 
-      {/* SUCCESS MODAL */}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-md text-center">
           <DialogHeader>
             <DialogTitle className="flex flex-col items-center gap-4">
-              <CheckCircle size={52} className="text-green-500" />
-              Message Sent!
+              <CheckCircle size={52} className="text-[#34E3A0]" />
+              Message sent!
             </DialogTitle>
           </DialogHeader>
           <p className="text-muted-foreground">
-            Thanks for reaching out. We’ll contact you shortly.
+            Thanks for reaching out. Check your inbox for a confirmation; we&apos;ll reply within 24 hours.
           </p>
         </DialogContent>
       </Dialog>
@@ -372,31 +296,106 @@ export default function ContactClient() {
   );
 }
 
-/* ---------------- Helper Component ---------------- */
+const inputCls = (err: boolean) =>
+  `h-12 w-full rounded-xl border bg-background px-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:ring-4 ${
+    err ? "border-red-500 focus:ring-red-500/15" : "border-input focus:border-primary focus:ring-primary/15"
+  }`;
+
+function Field({
+  label,
+  required,
+  error,
+  group,
+  children,
+}: {
+  label: string;
+  required?: boolean;
+  error?: string;
+  group?: boolean;
+  children: React.ReactNode;
+}) {
+  const Wrapper = group ? "div" : "label";
+  return (
+    <Wrapper className="block" {...(group ? { role: "group", "aria-label": label } : {})}>
+      <span className="mb-2 block text-sm font-semibold text-foreground">
+        {label} {required && <span className="text-primary">*</span>}
+      </span>
+      {children}
+      {error && (
+        <span className="mt-1.5 flex items-center gap-1 text-xs font-medium text-red-500">
+          <AlertCircle size={12} /> {error}
+        </span>
+      )}
+    </Wrapper>
+  );
+}
+
+function ChipGroup({
+  options,
+  value,
+  onChange,
+}: {
+  options: string[];
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <div className="flex flex-wrap gap-2" role="radiogroup">
+      {options.map((o) => {
+        const active = value === o;
+        return (
+          <button
+            key={o}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            onClick={() => onChange(active ? "" : o)}
+            className={`rounded-full border px-4 py-2 text-xs font-semibold transition-all ${
+              active
+                ? "border-primary bg-primary text-white shadow-md shadow-primary/25"
+                : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground"
+            }`}
+          >
+            {o}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function InfoItem({
   icon,
   title,
   value,
   link,
+  external,
 }: {
   icon: React.ReactNode;
   title: string;
   value: string;
   link?: string;
+  external?: boolean;
 }) {
-  return (
-    <div className="flex gap-3 items-start">
-      <div className="text-primary">{icon}</div>
-      <div className="flex flex-col gap-2">
-        <p className="text-md text-white font-extrabold">{title}</p>
-        {link ? (
-          <a href={link} className="font-medium ">
-            {value}
-          </a>
-        ) : (
-          <p className="font-medium">{value}</p>
-        )}
+  const content = (
+    <div className="flex items-start gap-4">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-[#34E3A0]">{icon}</div>
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-wider text-white/60">{title}</p>
+        <p className="font-semibold text-white">{value}</p>
       </div>
     </div>
+  );
+  return link ? (
+    <a
+      href={link}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      className="block rounded-xl transition-opacity hover:opacity-85"
+    >
+      {content}
+    </a>
+  ) : (
+    content
   );
 }

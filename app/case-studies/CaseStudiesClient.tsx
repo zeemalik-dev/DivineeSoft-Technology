@@ -27,7 +27,6 @@ export default function CaseStudiesClient() {
             </>
           }
           subtitle="Discover how we've helped businesses transform and grow through digital innovation."
-          bgImage="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2940&auto=format&fit=crop"
           align="center"
         />
 

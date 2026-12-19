@@ -31,10 +31,10 @@ export default function KeyFeatures({ features, serviceTitle }: KeyFeaturesProps
               {serviceTitle}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-balance">
-              Key Features of <span className="text-primary">Successful {serviceTitle} Apps</span>
+              What great <span className="text-primary">{serviceTitle.toLowerCase()}</span> looks like
             </h2>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              A successful {serviceTitle.toLowerCase()} combines easy-to-use design, smooth performance, and strong security to give users a great experience.
+              The standards we build every {serviceTitle.toLowerCase()} project to: easy-to-use design, smooth performance, and strong security.
             </p>
           </div>
 

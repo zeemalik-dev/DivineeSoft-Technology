@@ -92,8 +92,8 @@ function MarqueeRow({
   return (
     <div className="relative overflow-hidden py-2 group/marquee">
       {/* Left & right gradient fade */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-muted/30 dark:from-[#0A0B10] to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-muted/30 dark:from-[#0A0B10] to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-background to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-background to-transparent" />
 
       <motion.div
         className="flex gap-4 w-max"
@@ -139,7 +139,7 @@ function MarqueeRow({
 
 export default function TechTrust() {
   return (
-    <section className="py-20 bg-muted/20 dark:bg-[#0A0B10] border-y border-border overflow-hidden">
+    <section className="py-20 bg-background border-y border-border overflow-hidden">
       <div className="container mx-auto px-5 max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 18 }}

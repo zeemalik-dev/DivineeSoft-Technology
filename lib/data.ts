@@ -363,8 +363,8 @@ export const services = [
 
 export const team = [
   { name: 'Zeeshan Malik', role: 'CEO', image: '/team/zeeshan.png' },// No image found in list
-  { name: 'Burhan-ud-Din', role: 'Cheif Finance Officer & Operations Manager', image: PLACEHOLDER_IMG }, // Assuming "I am busy" is Imran or similar, using placeholder
-  { name: 'Shahriyar Khan', role: 'Cyber Security Experts', image: PLACEHOLDER_IMG },
+  { name: 'Burhan-ud-Din', role: 'Chief Finance Officer & Operations Manager', image: PLACEHOLDER_IMG }, // Assuming "I am busy" is Imran or similar, using placeholder
+  { name: 'Shahriyar Khan', role: 'Cyber Security Expert', image: PLACEHOLDER_IMG },
   { name: 'Muhammad Arslan', role: 'Senior Full Stack Developer', image: '/team/arslan.png' },
   { name: 'Hassan', role: 'Senior Frontend Developer', image: '/team/hassaan.png' },
   { name: 'Ali Raza', role: 'Senior Backend Developer', image: PLACEHOLDER_IMG },

@@ -4,15 +4,15 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, AlertCircle, Scissors, Dumbbell, Wrench, Rocket, Lightbulb, type LucideIcon } from "lucide-react";
 import { industries } from "@/lib/data/industries";
 import { projects } from "@/lib/data/projects";
 
-const ICONS: Record<string, string> = {
-  "salons-and-barbers": "✂️",
-  gyms: "🏋️",
-  "home-services": "🔧",
-  startups: "🚀",
+const ICONS: Record<string, LucideIcon> = {
+  "salons-and-barbers": Scissors,
+  gyms: Dumbbell,
+  "home-services": Wrench,
+  startups: Rocket,
 };
 
 export default function IndustriesSection() {
@@ -48,6 +48,7 @@ export default function IndustriesSection() {
         <div className="flex flex-wrap justify-center gap-2.5 mb-10">
           {industries.map((industry) => {
             const active = industry.slug === activeSlug;
+            const Icon = ICONS[industry.slug] ?? Lightbulb;
             return (
               <button
                 key={industry.slug}
@@ -59,7 +60,7 @@ export default function IndustriesSection() {
                     : "border-border bg-card text-muted-foreground hover:text-foreground hover:border-primary/40"
                 }`}
               >
-                <span>{ICONS[industry.slug] ?? "💡"}</span>
+                <Icon size={16} />
                 <span>{industry.name}</span>
               </button>
             );

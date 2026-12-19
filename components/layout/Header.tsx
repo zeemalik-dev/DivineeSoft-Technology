@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import Logo from "@/components/Logo";
+import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import {
   Menu,
   X,
@@ -106,6 +107,7 @@ export default function Header() {
             : "bg-background/40 backdrop-blur-md border-b border-transparent"
         )}
       >
+        <AnnouncementBar visible={!scrolled} />
         <div className="container mx-auto flex h-16 md:h-[72px] items-center justify-between px-4 sm:px-6 max-w-7xl">
           {/* Logo with subtle hover scale */}
           <motion.div

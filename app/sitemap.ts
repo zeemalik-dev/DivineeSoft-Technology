@@ -20,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/faqs`, lastModified: currentDate, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/privacy`, lastModified: currentDate, changeFrequency: "yearly", priority: 0.4 },
     { url: `${baseUrl}/terms`, lastModified: currentDate, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${baseUrl}/case-studies`, lastModified: currentDate, changeFrequency: "weekly", priority: 0.8 },
   ];
 
   const servicePages: MetadataRoute.Sitemap = services.map((service) => ({
@@ -39,15 +38,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     }));
 
-  const caseStudyPages: MetadataRoute.Sitemap = projects
-    .filter((p) => p.status !== "draft")
-    .map((project) => ({
-      url: `${baseUrl}/case-studies/${project.meta.slug}`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    }));
-
   const industryPages: MetadataRoute.Sitemap = industries.map((ind) => ({
     url: `${baseUrl}/for/${ind.slug}`,
     lastModified: currentDate,
@@ -55,5 +45,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...servicePages, ...workPages, ...caseStudyPages, ...industryPages];
+  return [...staticPages, ...servicePages, ...workPages, ...industryPages];
 }

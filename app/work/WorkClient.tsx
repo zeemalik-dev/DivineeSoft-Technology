@@ -4,17 +4,19 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ExternalLink, Search } from "lucide-react";
+import { ArrowRight, Search, SearchX } from "lucide-react";
 import { projects } from "@/lib/data/projects";
-import { FadeIn } from "@/components/ui/MotionPrimitives";
+import PageHero from "@/components/ui/PageHero";
+import CTASection from "@/components/ui/CTASection";
+import { STATS } from "@/lib/data/stats";
 
 const CATEGORIES = [
-  "All",
-  "App Development",
-  "Web Development",
-  "SaaS Product Development",
-  "AI Development and Services",
-  "Search Engine Optimization",
+  { id: "All", label: "All work" },
+  { id: "App Development", label: "Mobile apps" },
+  { id: "Web Development", label: "Web" },
+  { id: "SaaS Product Development", label: "SaaS" },
+  { id: "AI Development and Services", label: "AI" },
+  { id: "Search Engine Optimization", label: "SEO" },
 ];
 
 export default function WorkClient() {
@@ -22,162 +24,188 @@ export default function WorkClient() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const publicProjects = projects.filter((p) => p.status !== "draft");
+  const liveCount = publicProjects.filter(
+    (p) => p.links?.appStore || p.links?.playStore || p.links?.website
+  ).length;
 
+  const q = searchQuery.trim().toLowerCase();
   const filtered = publicProjects.filter((project) => {
-    const matchesCategory =
-      selectedCategory === "All" ||
-      project.categories.includes(selectedCategory);
+    const matchesCategory = selectedCategory === "All" || project.categories.includes(selectedCategory);
     const matchesSearch =
-      !searchQuery.trim() ||
-      project.meta.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.overview.summary.toLowerCase().includes(searchQuery.toLowerCase());
+      !q ||
+      project.meta.title.toLowerCase().includes(q) ||
+      project.overview.summary.toLowerCase().includes(q);
     return matchesCategory && matchesSearch;
   });
 
   return (
     <main className="min-h-screen bg-background">
-      {/* Hero */}
-      <section className="pt-32 pb-14 border-b border-border">
-        <div className="container mx-auto px-5 max-w-7xl">
-          <FadeIn>
-            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">
-              Our work
-            </p>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground mb-5 max-w-2xl">
-              Real platforms. Live in the App Store and Play Store.
-            </h1>
-            <p className="text-muted-foreground text-lg max-w-xl">
-              {publicProjects.length} shipped case studies across mobile apps,
-              SaaS platforms, AI systems, and SEO campaigns.
-            </p>
-          </FadeIn>
+      <PageHero
+        align="left"
+        breadcrumbs={[{ label: "Work" }]}
+        eyebrow="Case studies"
+        title={
+          <>
+            Real platforms.{" "}
+            <span className="bg-gradient-to-r from-primary via-blue-400 to-[#34E3A0] bg-clip-text text-transparent">
+              Real users. Live today.
+            </span>
+          </>
+        }
+        subtitle="Mobile apps, SaaS platforms, AI systems, and websites we have designed, built, and launched for founders and businesses around the world."
+        stats={[
+          { value: `${publicProjects.length}`, label: "Case studies" },
+          { value: `${liveCount}`, label: "Live in stores or on the web" },
+          { value: `${STATS.countries}+`, label: "Countries reached" },
+          { value: `${STATS.appStoreRating}★`, label: "App Store rating" },
+        ]}
+      />
 
-          {/* Sticky / Interactive Filter Bar */}
-          <div className="mt-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
-              {CATEGORIES.map((cat) => {
-                const active = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`rounded-full px-4 py-2 text-xs font-semibold border transition-all duration-200 ${
-                      active
-                        ? "bg-primary text-white border-primary shadow-md shadow-primary/20"
-                        : "bg-card text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
+      {/* Sticky filter bar */}
+      <div className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-xl">
+        <div className="container mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 md:flex-row md:items-center md:justify-between">
+          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
+            {CATEGORIES.map((cat) => {
+              const active = selectedCategory === cat.id;
+              const count =
+                cat.id === "All"
+                  ? publicProjects.length
+                  : publicProjects.filter((p) => p.categories.includes(cat.id)).length;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+                    active
+                      ? "border-primary bg-primary text-white shadow-md shadow-primary/20"
+                      : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                  }`}
+                >
+                  {cat.label}
+                  <span className={`rounded-full px-1.5 text-[10px] ${active ? "bg-white/20" : "bg-muted"}`}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-            <div className="relative w-full md:w-64">
-              <Search
-                size={15}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
-              />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search projects..."
-                className="w-full rounded-full border border-border bg-card pl-9 pr-4 py-2 text-sm outline-none focus:border-primary transition-colors"
-              />
-            </div>
+          <div className="relative w-full md:w-72">
+            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search projects..."
+              aria-label="Search projects"
+              className="w-full rounded-full border border-border bg-card py-2.5 pl-9 pr-4 text-sm outline-none transition-colors focus:border-primary"
+            />
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* Animated Grid */}
-      <section className="py-16">
-        <div className="container mx-auto px-5 max-w-7xl">
-          <motion.div
-            layout
-            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            <AnimatePresence mode="popLayout">
-              {filtered.map((project, i) => (
-                <motion.div
-                  key={project.id}
-                  layout
-                  initial={{ opacity: 0, y: 20, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.35, delay: Math.min(i * 0.04, 0.25) }}
-                  whileHover={{ y: -5 }}
-                >
-                  <Link
-                    href={`/work/${project.meta.slug}`}
-                    className="group block rounded-2xl border border-border bg-card hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 overflow-hidden h-full flex flex-col"
-                  >
-                    <div className="aspect-[16/10] relative bg-muted overflow-hidden">
-                      <Image
-                        src={project.images.thumbnail}
-                        alt={project.meta.title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 640px) 100vw,(max-width:1024px) 50vw, 33vw"
-                      />
-                    </div>
-                    <div className="p-5 flex flex-col flex-1">
-                      <div className="flex flex-wrap gap-1.5 mb-3">
-                        {project.categories.slice(0, 2).map((cat) => (
-                          <span
-                            key={cat}
-                            className="text-[10px] font-semibold rounded-full px-2.5 py-0.5 border bg-primary/8 text-primary border-primary/20"
-                          >
-                            {cat}
-                          </span>
-                        ))}
-                      </div>
-                      <h2 className="font-bold text-foreground text-base mb-2 group-hover:text-primary transition-colors">
-                        {project.meta.title}
-                      </h2>
-                      <p className="text-sm text-muted-foreground line-clamp-2 mb-4 flex-1">
-                        {project.overview.outcome}
-                      </p>
-                      {project.links && (
-                        <div className="flex flex-wrap gap-2 mb-3">
-                          {project.links.appStore && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold border border-border rounded px-2 py-0.5 text-muted-foreground">
-                              <ExternalLink size={10} /> App Store
-                            </span>
-                          )}
-                          {project.links.playStore && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold border border-border rounded px-2 py-0.5 text-muted-foreground">
-                              <ExternalLink size={10} /> Play Store
-                            </span>
-                          )}
-                          {project.links.website && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold border border-border rounded px-2 py-0.5 text-muted-foreground">
-                              <ExternalLink size={10} /> Live Site
-                            </span>
-                          )}
-                          {project.links.github && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold border border-border rounded px-2 py-0.5 text-muted-foreground">
-                              <ExternalLink size={10} /> GitHub
+      <section className="py-14">
+        <div className="container mx-auto max-w-7xl px-5">
+          {filtered.length === 0 ? (
+            <div className="flex flex-col items-center rounded-3xl border border-dashed border-border py-20 text-center">
+              <SearchX className="mb-4 text-muted-foreground" size={36} />
+              <h2 className="mb-2 text-xl font-bold text-foreground">No projects match that search</h2>
+              <p className="mb-6 text-muted-foreground">Try a different keyword or category.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedCategory("All");
+                }}
+                className="rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white"
+              >
+                Show all work
+              </button>
+            </div>
+          ) : (
+            <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <AnimatePresence mode="popLayout">
+                {filtered.map((project, i) => {
+                  const live = project.links?.appStore || project.links?.playStore || project.links?.website;
+                  return (
+                    <motion.div
+                      key={project.id}
+                      layout
+                      initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ duration: 0.35, delay: Math.min(i * 0.04, 0.25) }}
+                    >
+                      <Link
+                        href={`/work/${project.meta.slug}`}
+                        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10"
+                      >
+                        <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+                          <Image
+                            src={project.images.thumbnail}
+                            alt={project.meta.title}
+                            fill
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            sizes="(max-width: 640px) 100vw,(max-width:1024px) 50vw, 33vw"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                          <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-1.5">
+                            {project.links?.appStore && <StoreTag label="App Store" />}
+                            {project.links?.playStore && <StoreTag label="Play Store" />}
+                            {project.links?.website && <StoreTag label="Web" />}
+                          </div>
+                          {live && (
+                            <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#34E3A0]" />
+                              Live
                             </span>
                           )}
                         </div>
-                      )}
-                      <div className="flex items-center gap-1 text-xs font-semibold text-primary mt-auto pt-2 border-t border-border/50">
-                        View case study{" "}
-                        <ArrowRight
-                          size={12}
-                          className="group-hover:translate-x-1 transition-transform"
-                        />
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                        <div className="flex flex-1 flex-col p-5">
+                          <div className="mb-3 flex flex-wrap gap-1.5">
+                            {project.categories.slice(0, 2).map((cat) => (
+                              <span
+                                key={cat}
+                                className="rounded-full border border-primary/20 bg-primary/8 px-2.5 py-0.5 text-[10px] font-semibold text-primary"
+                              >
+                                {cat}
+                              </span>
+                            ))}
+                          </div>
+                          <h2 className="mb-2 text-lg font-bold text-foreground transition-colors group-hover:text-primary">
+                            {project.meta.title}
+                          </h2>
+                          <p className="mb-4 line-clamp-2 flex-1 text-sm text-muted-foreground">
+                            {project.overview.outcome}
+                          </p>
+                          <div className="mt-auto flex items-center gap-1 border-t border-border/50 pt-3 text-xs font-semibold text-primary">
+                            View case study
+                            <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
+                          </div>
+                        </div>
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </AnimatePresence>
+            </motion.div>
+          )}
         </div>
       </section>
+
+      <CTASection
+        eyebrow="Your project next"
+        title="Want results like these for your product?"
+      />
     </main>
+  );
+}
+
+function StoreTag({ label }: { label: string }) {
+  return (
+    <span className="rounded-md border border-white/20 bg-black/50 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md">
+      {label}
+    </span>
   );
 }

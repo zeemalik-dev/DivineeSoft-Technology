@@ -1,4 +1,5 @@
 import CTASection from "@/components/ui/CTASection";
+import PageHero from "@/components/ui/PageHero";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -76,17 +77,20 @@ const privacyPolicyData: PrivacySection[] = [
 export default function PrivacyPage() {
   return (
     <>
-      <main className="min-h-screen bg-background pt-24 pb-24">
-        <section className="container mx-auto px-6 max-w-4xl">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-8">Privacy Policy</h1>
-          <div className="prose prose-lg prose-slate dark:prose-invert max-w-none text-muted-foreground">
-            <p className="lead text-xl mb-8">
-              Last Updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-            </p>
+      <main className="min-h-screen bg-background">
+        <PageHero
+          align="left"
+          breadcrumbs={[{ label: "Privacy policy" }]}
+          eyebrow="Legal"
+          title="Privacy Policy"
+          subtitle={`Last updated: ${new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`}
+        />
+        <section className="container mx-auto max-w-4xl px-5 py-16">
+          <div className="max-w-none rounded-3xl border border-border bg-card p-6 sm:p-10 text-muted-foreground leading-relaxed [&_h3]:mt-10 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_h3:first-of-type]:mt-0 [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_a]:text-primary [&_a]:underline [&_strong]:text-foreground">
 
             {privacyPolicyData.map((section, index) => (
               <div key={index} className="mb-8">
-                <h3 className="font-bold text-2xl mb-4">{section.title}</h3>
+                <h3>{section.title}</h3>
                 {section.content}
               </div>
             ))}
