@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import { blogPosts as fallbackPosts } from "@/lib/data";
-import { BLOG_API, BLOG_URL, mapFallbackPost, mapWpPost, type BlogPost } from "@/lib/blog";
+import { BLOG_URL } from "@/lib/blog";
+import { getLatestPosts } from "@/lib/blog-server";
 import BlogCard from "@/components/blog/BlogCard";
 import PageHero from "@/components/ui/PageHero";
 import CTASection from "@/components/ui/CTASection";
@@ -16,21 +16,8 @@ export const metadata: Metadata = buildMetadata({
     "tech blog, AI insights, web development articles, mobile app trends, DivineeSoft Technologies",
 });
 
-// Latest posts from the WordPress blog, falling back to local data if it is unreachable
-async function getBlogs(): Promise<BlogPost[]> {
-  try {
-    const res = await fetch(`${BLOG_API}?per_page=12&_embed`, { next: { revalidate: 3600 } });
-    if (!res.ok) throw new Error(`WordPress API returned status ${res.status}`);
-    const data = await res.json();
-    return data.map(mapWpPost);
-  } catch (error) {
-    console.error("Error fetching blogs from WordPress API, falling back to local data:", error);
-    return fallbackPosts.map(mapFallbackPost);
-  }
-}
-
 export default async function BlogPage() {
-  const posts = await getBlogs();
+  const posts = await getLatestPosts(12);
 
   return (
     <main className="bg-background">

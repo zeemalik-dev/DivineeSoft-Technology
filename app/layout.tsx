@@ -10,6 +10,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import ChatBot from "@/components/ChatBot";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import SpotlightTracker from "@/components/ui/SpotlightTracker";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -139,6 +140,7 @@ export default function RootLayout({
         />
       </head>
       <body
+        suppressHydrationWarning
         className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased flex flex-col min-h-screen w-full overflow-x-clip`}
       >
         <ThemeProvider
@@ -148,6 +150,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ScrollToTop />
+          <SpotlightTracker />
           <Header />
           <HeaderSpacer />
           <main className="flex-grow">{children}</main>

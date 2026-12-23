@@ -41,7 +41,7 @@ export default function FAQSection({ title, titleHighlight, description, items, 
       <div className="pointer-events-none absolute -left-40 top-20 h-[420px] w-[420px] rounded-full bg-primary/10 blur-3xl" />
 
       <div className="container relative mx-auto max-w-7xl px-5">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <div className="self-start lg:sticky lg:top-32">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-primary">FAQ</p>
             <h2 className="mb-5 text-3xl font-extrabold leading-[1.05] tracking-tight text-foreground sm:text-5xl">

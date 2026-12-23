@@ -156,7 +156,7 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-muted-foreground">
+          <p className="text-center text-xs text-muted-foreground md:text-left">
             © {year} DivineeSoft Technologies. All rights reserved. Canonical:{" "}
             <a
               href="https://www.divineesoft.com"
@@ -165,7 +165,7 @@ export default function Footer() {
               divineesoft.com
             </a>
           </p>
-          <div className="flex gap-6 text-xs text-muted-foreground">
+          <div className="flex shrink-0 flex-wrap justify-center gap-x-6 gap-y-2 whitespace-nowrap text-xs text-muted-foreground">
             <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>

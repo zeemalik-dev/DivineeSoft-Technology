@@ -23,7 +23,7 @@ export default function ServiceOverview({ service }: ServiceOverviewProps) {
   return (
     <section className="bg-background py-20">
       <div className="container mx-auto max-w-7xl px-5">
-        <div className="grid items-start gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

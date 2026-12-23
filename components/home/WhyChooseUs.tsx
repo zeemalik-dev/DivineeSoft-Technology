@@ -55,7 +55,7 @@ export default function WhyChooseUs() {
   return (
     <section className="relative py-24 bg-muted/30 dark:bg-[#080910] border-y border-border overflow-hidden">
       <div className="container mx-auto max-w-7xl px-5">
-        <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           {/* Sticky intro */}
           <div className="lg:sticky lg:top-32 self-start">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-3">
@@ -101,7 +101,7 @@ export default function WhyChooseUs() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
-                  className="group relative overflow-hidden rounded-2xl border border-border bg-card p-7 hover:border-primary/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300"
+                  className="spotlight group relative overflow-hidden rounded-2xl border border-border bg-card p-7 hover:border-primary/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300"
                 >
                   <span className="absolute right-5 top-4 text-5xl font-black text-foreground/[0.04] group-hover:text-primary/10 transition-colors select-none">
                     0{i + 1}

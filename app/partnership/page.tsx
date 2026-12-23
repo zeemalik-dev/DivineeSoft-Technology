@@ -1,7 +1,8 @@
 import { Metadata } from "next";
-import { Check, Compass, PenTool, Cog, Cloud, RefreshCw, Rocket, Users, Handshake } from "lucide-react";
+import { X, Check, Compass, PenTool, Cog, Cloud, RefreshCw, Rocket, Users, Handshake } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import CTASection from "@/components/ui/CTASection";
+import { FadeIn, StaggerGrid, StaggerCard } from "@/components/ui/MotionPrimitives";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -21,6 +22,13 @@ const PARTNERSHIP_FEATURES = [
   { icon: RefreshCw, title: "Long-Term Support", desc: "We iterate, improve, and scale with you — not just hand off and disappear." },
 ];
 
+const VERSUS = [
+  { them: "Disappears after the MVP ships", us: "Stays on: 24/7 monitoring, fixes and new releases" },
+  { them: "Code on their laptop, no docs", us: "Your repos, your cloud accounts, 100% ownership" },
+  { them: "'Almost done' for weeks", us: "A live demo you can click every Friday" },
+  { them: "One person, one skill set", us: "Strategy, design, mobile, web, AI and cloud in one team" },
+];
+
 export default function PartnershipPage() {
   return (
     <main className="min-h-screen bg-background">
@@ -36,7 +44,7 @@ export default function PartnershipPage() {
             </span>
           </>
         }
-        subtitle="Most founders get a freelancer who builds an MVP, then disappears. No documentation, no handover, no one to maintain it. We're the alternative: a full technical partner that ships and stays."
+        subtitle="Most founders hire a freelancer who ships an MVP and vanishes: no docs, no handover, no one to fix it at 2am. We're a full technical team that builds your product, then keeps it running and growing."
         buttons={{
           primary: { text: "Pitch your idea", action: "modal" },
           secondary: { text: "Get an estimate first", href: "/estimate" },
@@ -47,7 +55,26 @@ export default function PartnershipPage() {
           { value: "24/7", label: "Uptime monitoring" },
           { value: "50", label: "US states reached" },
         ]}
-      />
+      >
+        <div className="mt-10 w-full max-w-3xl overflow-hidden rounded-2xl border border-border bg-card/70 backdrop-blur-sm">
+          <div className="grid grid-cols-2 border-b border-border text-[11px] font-bold uppercase tracking-widest sm:text-xs">
+            <div className="px-4 py-3 text-muted-foreground sm:px-5">Typical freelancer</div>
+            <div className="border-l border-border bg-primary/8 px-4 py-3 text-primary sm:px-5">DivineeSoft partnership</div>
+          </div>
+          {VERSUS.map((v) => (
+            <div key={v.us} className="grid grid-cols-2 border-b border-border text-sm last:border-b-0">
+              <div className="flex items-start gap-2 px-4 py-3 text-muted-foreground sm:px-5">
+                <X size={15} className="mt-0.5 shrink-0 text-red-400" />
+                <span className="line-through decoration-red-400/40">{v.them}</span>
+              </div>
+              <div className="flex items-start gap-2 border-l border-border bg-primary/[0.04] px-4 py-3 font-medium text-foreground sm:px-5">
+                <Check size={15} className="mt-0.5 shrink-0 text-[#34E3A0]" />
+                <span>{v.us}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </PageHero>
 
       {/* BarberzLink proof */}
       <section className="py-16 bg-muted/30 border-b border-border">
@@ -85,12 +112,12 @@ export default function PartnershipPage() {
             </div>
 
             {/* Architecture visual */}
-            <div className="rounded-2xl border border-border bg-card p-6">
+            <div className="spotlight rounded-2xl border border-border bg-card p-6">
               <div className="font-bold text-foreground text-sm mb-5 flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-primary" />
                 Systems we manage for BarberzLink LLC
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
                 {[
                   { label: "Barberz Link App", sub: "iOS + Android" },
                   { label: "CosmoLink App", sub: "iOS + Android" },
@@ -116,36 +143,38 @@ export default function PartnershipPage() {
       {/* Partnership model */}
       <section className="py-16 border-b border-border">
         <div className="container mx-auto px-5 max-w-7xl">
-          <div className="text-center mb-12">
+          <FadeIn className="text-center mb-12">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-3">Full stack partnership</p>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground mb-3">
               What we cover, end to end
             </h2>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          </FadeIn>
+          <StaggerGrid className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {PARTNERSHIP_FEATURES.map((f) => (
-              <div key={f.title} className="group rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10">
+              <StaggerCard key={f.title} className="h-full">
+              <div className="spotlight group h-full rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10">
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-blue-600 text-white shadow-lg shadow-primary/25">
                   <f.icon size={22} />
                 </div>
                 <h3 className="font-bold text-foreground mb-2">{f.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
               </div>
+              </StaggerCard>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* Engagement models */}
       <section className="py-16 border-b border-border">
         <div className="container mx-auto px-5 max-w-7xl">
-          <div className="text-center mb-12">
+          <FadeIn className="text-center mb-12">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-3">Engagement models</p>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground mb-3">
               Three ways to work together
             </h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6 pt-3">
+          </FadeIn>
+          <StaggerGrid className="grid md:grid-cols-3 gap-6 pt-3" stagger={0.12}>
             {[
               {
                 icon: Rocket,
@@ -175,11 +204,11 @@ export default function PartnershipPage() {
                 highlight: false,
               },
             ].map((model) => (
+              <StaggerCard key={model.title} className="h-full">
               <div
-                key={model.title}
-                className={`relative flex flex-col rounded-3xl border p-8 transition-all duration-300 hover:-translate-y-1 ${
+                className={`spotlight relative flex h-full flex-col rounded-3xl border p-8 transition-all duration-300 ${
                   model.highlight
-                    ? "border-primary bg-gradient-to-b from-primary/10 to-card shadow-2xl shadow-primary/15"
+                    ? "beam-border border-primary bg-gradient-to-b from-primary/10 to-card shadow-2xl shadow-primary/15"
                     : "border-border bg-card hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10"
                 }`}
               >
@@ -192,7 +221,7 @@ export default function PartnershipPage() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <model.icon size={22} />
                   </div>
-                  <span className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">
+                  <span className="whitespace-nowrap rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">
                     {model.timeline}
                   </span>
                 </div>
@@ -210,8 +239,9 @@ export default function PartnershipPage() {
                   Ideal for: <strong className="text-foreground">{model.ideal}</strong>
                 </div>
               </div>
+              </StaggerCard>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 

@@ -58,7 +58,7 @@ export default function AskWidget() {
       <button
         onClick={() => setOpen((p) => !p)}
         aria-label="Ask DivineeSoft"
-        className="fixed bottom-24 right-6 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 hover:scale-110 active:scale-95 transition-all duration-200"
+        className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-40 flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 hover:scale-110 active:scale-95 transition-all duration-200"
       >
         {open ? <X size={22} /> : <MessageCircle size={22} />}
       </button>
@@ -71,7 +71,7 @@ export default function AskWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-40 right-6 z-40 w-80 sm:w-96 rounded-2xl border border-border bg-card shadow-2xl overflow-hidden"
+            className="fixed bottom-36 left-4 right-4 sm:bottom-40 sm:left-auto sm:right-6 z-40 sm:w-96 max-h-[calc(100dvh-10rem)] flex flex-col rounded-2xl border border-border bg-card shadow-2xl overflow-hidden"
           >
             {/* Header */}
             <div className="bg-primary px-5 py-4 flex items-center justify-between">
@@ -89,7 +89,7 @@ export default function AskWidget() {
             </div>
 
             {/* Messages */}
-            <div className="p-4 h-56 overflow-y-auto flex flex-col gap-3">
+            <div className="p-4 h-56 min-h-0 shrink overflow-y-auto flex flex-col gap-3">
               {messages.map((msg, i) => (
                 <div
                   key={i}
@@ -116,12 +116,12 @@ export default function AskWidget() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && send()}
                   placeholder="Type your answer…"
-                  className="flex-1 rounded-xl bg-muted border border-border px-3 py-2 text-sm outline-none focus:border-primary transition-colors"
+                  className="min-w-0 flex-1 rounded-xl bg-muted border border-border px-3 py-2 text-sm outline-none focus:border-primary transition-colors"
                 />
                 <button
                   onClick={send}
                   disabled={!input.trim()}
-                  className="rounded-xl bg-primary text-white px-3 py-2 hover:bg-primary/90 disabled:opacity-40 transition-colors"
+                  className="shrink-0 rounded-xl bg-primary text-white px-3 py-2 hover:bg-primary/90 disabled:opacity-40 transition-colors"
                   aria-label="Send"
                 >
                   <Send size={16} />

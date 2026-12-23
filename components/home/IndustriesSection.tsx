@@ -75,9 +75,9 @@ export default function IndustriesSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-3xl border border-border bg-card p-6 sm:p-10 shadow-xl"
+            className="spotlight rounded-3xl border border-border bg-card p-6 sm:p-10 shadow-xl"
           >
-            <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 items-center">
+            <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-10 items-center">
               {/* Left: Pain points + Solutions */}
               <div>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground mb-3">

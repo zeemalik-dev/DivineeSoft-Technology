@@ -101,10 +101,10 @@ export default function HowWeWork() {
                     </div>
                   </div>
 
-                  <div className="flex-1 rounded-2xl border border-border bg-card p-5 group-hover:border-primary/40 group-hover:shadow-xl group-hover:shadow-primary/10 group-hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                    <div className="flex items-center justify-between mb-2">
+                  <div className="spotlight flex-1 rounded-2xl border border-border bg-card p-5 group-hover:border-primary/40 group-hover:shadow-xl group-hover:shadow-primary/10 group-hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-2">
                       <h3 className="text-lg font-bold text-foreground">{step.title}</h3>
-                      <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+                      <span className="shrink-0 whitespace-nowrap rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
                         {step.duration}
                       </span>
                     </div>

@@ -66,7 +66,7 @@ export default function ServicesSection() {
             >
               <Link
                 href={`/services/${svc.id}`}
-                className="group block rounded-2xl border border-border bg-card hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 p-6 h-full transition-all duration-300"
+                className="spotlight group block rounded-2xl border border-border bg-card hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 p-6 h-full transition-all duration-300"
               >
                 <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-blue-600 text-white shadow-lg shadow-primary/25 group-hover:scale-110 transition-transform duration-300">
                   <svc.icon size={22} />

@@ -14,6 +14,7 @@ import ImpactBand from "@/components/home/ImpactBand";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import MidCTA from "@/components/home/MidCTA";
 import { Metadata } from "next";
+import { getLatestPosts } from "@/lib/blog-server";
 
 export const metadata: Metadata = {
   title: "DivineeSoft Technologies | Product & Software Partner",
@@ -31,7 +32,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  const latestPosts = await getLatestPosts(3);
+
   return (
     <div className="flex flex-col">
       <Hero />
@@ -47,7 +50,7 @@ export default function Home() {
       <PartnershipSection />
       <TechTrust />
       <FAQ />
-      <BlogPreview />
+      <BlogPreview posts={latestPosts} />
       <CalInline />
     </div>
   );

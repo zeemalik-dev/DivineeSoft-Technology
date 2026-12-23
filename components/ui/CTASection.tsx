@@ -26,15 +26,27 @@ export default function CTASection({
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0636B8] via-primary to-[#0B1E66] px-6 py-14 text-white shadow-2xl shadow-primary/30 sm:px-14 sm:py-16"
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="beam-border rounded-[2rem] shadow-2xl shadow-primary/30"
         >
+        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0636B8] via-primary to-[#0B1E66] px-6 py-14 text-white sm:px-14 sm:py-16">
+          {/* Animated grid */}
+          <div
+            className="grid-pan pointer-events-none absolute inset-0 opacity-[0.12]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right,#fff 1px,transparent 1px),linear-gradient(to bottom,#fff 1px,transparent 1px)",
+              backgroundSize: "48px 48px",
+              maskImage: "radial-gradient(ellipse 70% 90% at 70% 20%, black, transparent)",
+              WebkitMaskImage: "radial-gradient(ellipse 70% 90% at 70% 20%, black, transparent)",
+            }}
+          />
           {/* Decorative rings */}
-          <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/15" />
-          <div className="pointer-events-none absolute -right-10 -top-10 h-52 w-52 rounded-full border border-white/10" />
-          <div className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-[#34E3A0]/20 blur-3xl" />
+          <div className="float-y pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/15" />
+          <div className="float-y pointer-events-none absolute -right-10 -top-10 h-52 w-52 rounded-full border border-white/10" style={{ animationDelay: "-2s" }} />
+          <div className="aurora-blob pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-[#34E3A0]/20 blur-3xl" />
 
-          <div className="relative grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+          <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center">
             <div>
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#34E3A0]">
                 {eyebrow}
@@ -49,7 +61,7 @@ export default function CTASection({
               <button
                 type="button"
                 onClick={() => openCalModal()}
-                className="group flex items-center justify-between rounded-2xl bg-white px-6 py-4 text-left text-[#0A0B10] shadow-lg transition-transform hover:-translate-y-0.5"
+                className="btn-sheen group flex items-center justify-between rounded-2xl bg-white px-6 py-4 text-left text-[#0A0B10] shadow-lg transition-transform hover:-translate-y-0.5"
               >
                 <span className="flex items-center gap-3">
                   <Calendar size={20} className="text-primary" />
@@ -68,8 +80,8 @@ export default function CTASection({
                 <span className="flex items-center gap-3">
                   <Calculator size={20} className="text-[#34E3A0]" />
                   <span>
-                    <span className="block font-bold">Get an instant estimate</span>
-                    <span className="block text-xs text-white/60">Price range &amp; timeline in 60 seconds</span>
+                    <span className="block font-bold">Get an AI estimate</span>
+                    <span className="block text-xs text-white/60">Price range in your currency, in seconds</span>
                   </span>
                 </span>
                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
@@ -92,6 +104,7 @@ export default function CTASection({
               </a>
             </div>
           </div>
+        </div>
         </motion.div>
       </div>
     </section>

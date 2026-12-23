@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Search, SearchX } from "lucide-react";
+import { ArrowRight, Search, SearchX, Sparkles } from "lucide-react";
 import { projects } from "@/lib/data/projects";
 import PageHero from "@/components/ui/PageHero";
 import CTASection from "@/components/ui/CTASection";
@@ -17,6 +17,14 @@ const CATEGORIES = [
   { id: "SaaS Product Development", label: "SaaS" },
   { id: "AI Development and Services", label: "AI" },
   { id: "Search Engine Optimization", label: "SEO" },
+];
+
+const QUICK_PICKS = [
+  { label: "A mobile app", cat: "App Development" },
+  { label: "A SaaS platform", cat: "SaaS Product Development" },
+  { label: "An AI system", cat: "AI Development and Services" },
+  { label: "A website", cat: "Web Development" },
+  { label: "More customers (SEO)", cat: "Search Engine Optimization" },
 ];
 
 export default function WorkClient() {
@@ -52,14 +60,35 @@ export default function WorkClient() {
             </span>
           </>
         }
-        subtitle="Mobile apps, SaaS platforms, AI systems, and websites we have designed, built, and launched for founders and businesses around the world."
+        subtitle="Every project here is live and used by real people: apps in the App Store, platforms with paying customers, AI handling real calls. Find one like yours and see exactly how we built it."
         stats={[
           { value: `${publicProjects.length}`, label: "Case studies" },
           { value: `${liveCount}`, label: "Live in stores or on the web" },
           { value: `${STATS.countries}+`, label: "Countries reached" },
           { value: `${STATS.appStoreRating}★`, label: "App Store rating" },
         ]}
-      />
+      >
+        <div className="w-full max-w-3xl">
+          <p className="mb-3 text-sm font-semibold text-foreground">I&apos;m building…</p>
+          <div className="flex flex-wrap gap-2">
+            {QUICK_PICKS.map((q) => (
+              <button
+                key={q.cat}
+                type="button"
+                onClick={() => {
+                  setSelectedCategory(q.cat);
+                  setSearchQuery("");
+                  document.getElementById("work-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-foreground backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary"
+              >
+                {q.label}
+                <ArrowRight size={13} className="opacity-60" />
+              </button>
+            ))}
+          </div>
+        </div>
+      </PageHero>
 
       {/* Sticky filter bar */}
       <div className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-xl">
@@ -105,7 +134,7 @@ export default function WorkClient() {
         </div>
       </div>
 
-      <section className="py-14">
+      <section id="work-grid" className="scroll-mt-24 py-14">
         <div className="container mx-auto max-w-7xl px-5">
           {filtered.length === 0 ? (
             <div className="flex flex-col items-center rounded-3xl border border-dashed border-border py-20 text-center">
@@ -126,9 +155,9 @@ export default function WorkClient() {
           ) : (
             <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               <AnimatePresence mode="popLayout">
-                {filtered.map((project, i) => {
+                {filtered.flatMap((project, i) => {
                   const live = project.links?.appStore || project.links?.playStore || project.links?.website;
-                  return (
+                  const card = (
                     <motion.div
                       key={project.id}
                       layout
@@ -139,7 +168,7 @@ export default function WorkClient() {
                     >
                       <Link
                         href={`/work/${project.meta.slug}`}
-                        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10"
+                        className="spotlight group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10"
                       >
                         <div className="relative aspect-[16/10] overflow-hidden bg-muted">
                           <Image
@@ -187,6 +216,8 @@ export default function WorkClient() {
                       </Link>
                     </motion.div>
                   );
+                  const showCta = i === 4 || (i === filtered.length - 1 && filtered.length < 5);
+                  return showCta ? [card, <EstimateCard key="estimate-cta" />] : [card];
                 })}
               </AnimatePresence>
             </motion.div>
@@ -199,6 +230,31 @@ export default function WorkClient() {
         title="Want results like these for your product?"
       />
     </main>
+  );
+}
+
+function EstimateCard() {
+  return (
+    <motion.div layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+      <Link
+        href="/estimate"
+        className="group relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-2xl border border-primary/40 bg-gradient-to-br from-primary to-blue-700 p-7 text-white shadow-xl shadow-primary/20 transition-all duration-300 hover:-translate-y-1"
+      >
+        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#34E3A0]/30 blur-3xl" />
+        <div className="relative">
+          <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/15">
+            <Sparkles size={20} />
+          </span>
+          <h2 className="mb-2 text-2xl font-extrabold leading-tight">Building something like this?</h2>
+          <p className="text-sm text-white/80">
+            Describe your idea and our AI estimator gives you a price range and timeline in your currency. No sign-up.
+          </p>
+        </div>
+        <span className="relative mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-primary transition-colors group-hover:bg-[#34E3A0] group-hover:text-black">
+          Get my estimate <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+        </span>
+      </Link>
+    </motion.div>
   );
 }
 

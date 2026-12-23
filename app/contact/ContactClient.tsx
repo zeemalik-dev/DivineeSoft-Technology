@@ -128,7 +128,7 @@ export default function ContactClient() {
         />
 
         <section className="py-16 md:py-20">
-          <div className="container mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="container mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
             {/* Left: info + next steps */}
             <motion.aside
               initial={{ opacity: 0, y: 20 }}
@@ -380,9 +380,9 @@ function InfoItem({
   const content = (
     <div className="flex items-start gap-4">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-[#34E3A0]">{icon}</div>
-      <div>
+      <div className="min-w-0">
         <p className="text-xs font-semibold uppercase tracking-wider text-white/60">{title}</p>
-        <p className="font-semibold text-white">{value}</p>
+        <p className="break-words font-semibold text-white [overflow-wrap:anywhere]">{value}</p>
       </div>
     </div>
   );

@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight, Calendar, ChevronRight } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { configureCalUi, DEFAULT_CAL_LINK, openCalModal, watchCalThemeChanges } from "@/lib/cal";
 import { STATS } from "@/lib/data/stats";
@@ -41,6 +41,32 @@ const DEFAULT_STATS = [
   { value: "100%", label: "Code ownership" },
 ];
 
+/** Counts a stat like "40+", "5.0★" or "18" up from zero when it scrolls into view. */
+function StatValue({ value }: { value: string }) {
+  const m = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
+  const target = m ? parseFloat(m[1]) : NaN;
+  const decimals = m?.[1].includes(".") ? m[1].split(".")[1].length : 0;
+  const animatable = m && !(target >= 1900 && target <= 2100); // leave years alone
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const reduce = useReducedMotion();
+  const [n, setN] = useState(target);
+
+  useEffect(() => {
+    if (!animatable || !inView || reduce) return;
+    const c = animate(0, target, { duration: 1.4, ease: "easeOut", onUpdate: setN });
+    return () => c.stop();
+  }, [animatable, inView, reduce, target]);
+
+  if (!animatable) return <span>{value}</span>;
+  return (
+    <span ref={ref}>
+      {n.toFixed(decimals)}
+      <span className="text-[#34E3A0]">{m![2]}</span>
+    </span>
+  );
+}
+
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
@@ -69,10 +95,10 @@ export default function PageHero({
   const strip = stats ?? (showBadge ? DEFAULT_STATS : null);
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-background pt-12 pb-16 md:pt-16 md:pb-20">
-      {/* Grid backdrop */}
+    <section className="spotlight relative overflow-hidden border-b border-border bg-background pt-12 pb-16 md:pt-16 md:pb-20">
+      {/* Grid backdrop (slowly panning) */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-50 dark:opacity-100"
+        className="grid-pan pointer-events-none absolute inset-0 opacity-50 dark:opacity-100"
         style={{
           backgroundImage:
             "linear-gradient(to right,rgba(9,75,240,0.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(9,75,240,0.06) 1px,transparent 1px)",
@@ -81,9 +107,18 @@ export default function PageHero({
           WebkitMaskImage: "radial-gradient(ellipse 80% 80% at 50% 30%, black, transparent)",
         }}
       />
-      {/* Glows */}
-      <div className="pointer-events-none absolute -left-32 -top-24 h-[420px] w-[420px] rounded-full bg-primary/12 blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 top-10 h-[360px] w-[360px] rounded-full bg-[#34E3A0]/10 blur-3xl" />
+      {/* Aurora glows */}
+      <div className="aurora-blob pointer-events-none absolute -left-32 -top-24 h-[460px] w-[460px] rounded-full bg-primary/15 blur-3xl" />
+      <div
+        className="aurora-blob pointer-events-none absolute -right-32 top-10 h-[380px] w-[380px] rounded-full bg-[#34E3A0]/12 blur-3xl"
+        style={{ animationDelay: "-6s", animationDuration: "22s" }}
+      />
+      <div
+        className="aurora-blob pointer-events-none absolute bottom-[-180px] left-1/3 h-[320px] w-[520px] rounded-full bg-blue-500/10 blur-3xl"
+        style={{ animationDelay: "-12s", animationDuration: "26s" }}
+      />
+      {/* Top hairline */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
       <div className="container relative z-10 mx-auto max-w-7xl px-5">
         <div
@@ -130,7 +165,9 @@ export default function PageHero({
           )}
 
           <motion.h1
-            {...fade(0.1)}
+            initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="mb-6 text-[clamp(2.2rem,5vw,4.25rem)] font-extrabold leading-[1.05] tracking-tight text-foreground"
           >
             {title}
@@ -159,7 +196,7 @@ export default function PageHero({
                   <button
                     type="button"
                     onClick={() => openCalModal(DEFAULT_CAL_LINK)}
-                    className="group inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-primary to-blue-600 px-7 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40"
+                    className="btn-sheen group inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-primary to-blue-600 px-7 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40"
                   >
                     <Calendar className="size-4" />
                     {buttons.primary.text}
@@ -168,7 +205,7 @@ export default function PageHero({
                 ) : (
                   <Link
                     href={buttons.primary.href}
-                    className="group inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-primary to-blue-600 px-7 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40"
+                    className="btn-sheen group inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-primary to-blue-600 px-7 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40"
                   >
                     {buttons.primary.text}
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -207,7 +244,7 @@ export default function PageHero({
                   )}
                 >
                   <div className="text-2xl sm:text-3xl font-black tracking-tight text-foreground tabular-nums">
-                    {s.value}
+                    <StatValue value={s.value} />
                   </div>
                   <div className="mt-1 text-xs font-medium text-muted-foreground">{s.label}</div>
                 </div>

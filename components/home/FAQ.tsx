@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Plus,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Calendar,
   MessageCircle,
   Mail,
@@ -151,7 +153,7 @@ function FAQItem({
           aria-expanded={isOpen}
           aria-controls={`${id}-panel`}
           onClick={onToggle}
-          className="group flex w-full items-center gap-4 px-5 py-5 sm:px-6 text-left"
+          className="group flex w-full items-center gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5 text-left"
         >
           <span
             className={`hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-terminal text-xs font-bold transition-colors ${
@@ -161,7 +163,7 @@ function FAQItem({
             {String(index + 1).padStart(2, "0")}
           </span>
           <span
-            className={`flex-1 text-base sm:text-lg font-semibold leading-snug transition-colors ${
+            className={`min-w-0 flex-1 text-[15px] sm:text-lg font-semibold leading-snug transition-colors ${
               isOpen ? "text-foreground" : "text-foreground/90 group-hover:text-primary"
             }`}
           >
@@ -190,7 +192,7 @@ function FAQItem({
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <div className="px-5 pb-6 sm:pl-[4.75rem] sm:pr-16">
+            <div className="px-4 pb-5 sm:pb-6 sm:pl-[4.75rem] sm:pr-16">
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                 {faq.answer}
               </p>
@@ -214,11 +216,46 @@ function FAQItem({
 export default function FAQ() {
   const [active, setActive] = useState<Category | "all">("all");
   const [openQuestion, setOpenQuestion] = useState<string | null>(HOME_FAQS[0].question);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [tabEdges, setTabEdges] = useState({ start: true, end: false, progress: 0, ratio: 1 });
 
   const visible = active === "all" ? HOME_FAQS : HOME_FAQS.filter((f) => f.category === active);
 
+  // Track the mobile tab scroller's position for the arrows, edge fades and progress bar.
+  const updateTabEdges = useCallback(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const start = max <= 1 || el.scrollLeft <= 2;
+    const end = max <= 1 || el.scrollLeft >= max - 2;
+    const progress = max <= 1 ? 0 : el.scrollLeft / max;
+    const ratio = el.scrollWidth ? Math.min(1, el.clientWidth / el.scrollWidth) : 1;
+    setTabEdges((p) =>
+      p.start === start && p.end === end && Math.abs(p.progress - progress) < 0.01 && p.ratio === ratio
+        ? p
+        : { start, end, progress, ratio }
+    );
+  }, []);
+
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    updateTabEdges();
+    const ro = new ResizeObserver(updateTabEdges);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [updateTabEdges]);
+
+  const scrollTabs = (dir: number) => {
+    const el = tabsRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: "smooth" });
+  };
+
   const selectCategory = (id: Category | "all") => {
     setActive(id);
+    // Bring the tapped tab fully into view in the mobile scroller.
+    const tab = tabsRef.current?.querySelector<HTMLElement>(`[data-tab="${id}"]`);
+    tab?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     const first = id === "all" ? HOME_FAQS[0] : HOME_FAQS.find((f) => f.category === id);
     setOpenQuestion(first?.question ?? null);
   };
@@ -234,7 +271,7 @@ export default function FAQ() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-background py-24">
+    <section className="relative overflow-hidden bg-background py-16 sm:py-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -242,26 +279,29 @@ export default function FAQ() {
       <div className="pointer-events-none absolute -left-40 top-20 h-[420px] w-[420px] rounded-full bg-primary/10 blur-3xl" />
 
       <div className="container relative mx-auto max-w-7xl px-5">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="grid gap-8 sm:gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           {/* Left column */}
           <div className="lg:sticky lg:top-32 self-start">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-3">FAQ</p>
-            <h2 className="text-3xl sm:text-5xl font-extrabold leading-[1.05] tracking-tight text-foreground mb-5">
+            <h2 className="text-[1.75rem] min-[400px]:text-3xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight text-foreground mb-4 sm:mb-5">
               Questions founders ask{" "}
               <span className="bg-gradient-to-r from-primary to-[#34E3A0] bg-clip-text text-transparent">
                 before we start.
               </span>
             </h2>
-            <p className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-8">
+            <p className="text-muted-foreground text-[15px] sm:text-lg leading-relaxed mb-6 sm:mb-8">
               Straight answers on timelines, pricing, code ownership, and how we support
               your product after launch.
             </p>
 
-            {/* Category filter */}
+            {/* Category filter: a swipeable tab scroller on phones/tablets, a vertical list on desktop */}
+            <div className="relative -mx-5 mb-2 lg:mx-0 lg:mb-8">
             <div
+              ref={tabsRef}
+              onScroll={updateTabEdges}
               role="tablist"
               aria-label="FAQ categories"
-              className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0 mb-8 -mx-5 px-5 lg:mx-0 lg:px-0"
+              className="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-5 py-1 scroll-px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:h-0 lg:flex-col lg:overflow-visible lg:px-0 lg:py-0"
             >
               {CATEGORIES.map((c) => {
                 const Icon = c.icon;
@@ -271,11 +311,12 @@ export default function FAQ() {
                 return (
                   <button
                     key={c.id}
+                    data-tab={c.id}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => selectCategory(c.id)}
-                    className={`flex shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold transition-all duration-200 lg:w-full ${
+                    className={`flex shrink-0 snap-start items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] font-semibold lg:gap-3 lg:rounded-xl lg:px-4 lg:py-3 lg:text-sm transition-all duration-200 lg:w-full ${
                       isActive
                         ? "border-primary bg-primary text-white shadow-lg shadow-primary/25"
                         : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
@@ -294,6 +335,54 @@ export default function FAQ() {
                 );
               })}
             </div>
+
+              {/* Edge fades + arrows (mobile only, shown while there is more to scroll) */}
+              <div
+                aria-hidden
+                className={`pointer-events-none absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-background via-background/80 to-transparent transition-opacity duration-200 lg:hidden ${
+                  tabEdges.start ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <div
+                aria-hidden
+                className={`pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-background via-background/80 to-transparent transition-opacity duration-200 lg:hidden ${
+                  tabEdges.end ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <button
+                type="button"
+                aria-label="Scroll topics left"
+                onClick={() => scrollTabs(-1)}
+                className={`absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-md transition-opacity duration-200 lg:hidden ${
+                  tabEdges.start ? "pointer-events-none opacity-0" : "opacity-100"
+                }`}
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                type="button"
+                aria-label="Scroll topics right"
+                onClick={() => scrollTabs(1)}
+                className={`absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-md transition-opacity duration-200 lg:hidden ${
+                  tabEdges.end ? "pointer-events-none opacity-0" : "opacity-100"
+                }`}
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
+
+            {/* Scroll progress track (mobile only) */}
+            {tabEdges.ratio < 1 && (
+              <div aria-hidden className="mb-6 mt-2 h-1 w-full overflow-hidden rounded-full bg-muted lg:hidden">
+                <div
+                  className="h-full rounded-full bg-primary transition-transform duration-150"
+                  style={{
+                    width: `${tabEdges.ratio * 100}%`,
+                    transform: `translateX(${(tabEdges.progress * (1 - tabEdges.ratio) * 100) / tabEdges.ratio}%)`,
+                  }}
+                />
+              </div>
+            )}
 
             {/* Still have questions card (desktop) */}
             <div className="hidden lg:block">

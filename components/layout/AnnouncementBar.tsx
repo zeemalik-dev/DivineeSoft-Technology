@@ -28,7 +28,7 @@ export default function AnnouncementBar({ visible }: { visible: boolean }) {
               <Sparkles size={13} className="shrink-0 text-[#34E3A0]" />
               <span className="truncate">
                 {MESSAGES.map((m, i) => (
-                  <span key={m}>
+                  <span key={m} className={i >= 2 ? "hidden xl:inline" : i === 1 ? "hidden lg:inline" : undefined}>
                     {i > 0 && <span className="mx-3 text-white/40">•</span>}
                     <span className={i === 0 ? "text-white" : "text-white/80"}>{m}</span>
                   </span>

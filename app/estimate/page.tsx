@@ -1,21 +1,21 @@
 import { Metadata } from "next";
-import { Clock, ShieldCheck, Sparkles } from "lucide-react";
+import { MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import ProjectEstimator from "@/components/ProjectEstimator";
 import { buildMetadata } from "@/lib/seo";
 import PageHero from "@/components/ui/PageHero";
 
 export const metadata: Metadata = buildMetadata({
-  title: "60-Second Project Estimator",
+  title: "AI Project Cost Estimator",
   description:
-    "Tell us what you're building and get an instant price range and timeline estimate in 60 seconds. No sign-up required.",
+    "Describe your idea and our AI scopes it in seconds. Get an instant price range in your local currency, compared with agency rates in your region. No sign-up required.",
   path: "/estimate",
   keywords:
-    "project cost estimator, app development cost, SaaS pricing, DivineeSoft Technologies",
+    "app development cost calculator, AI project estimator, mobile app cost by country, SaaS pricing, DivineeSoft Technologies",
 });
 
 const PERKS = [
-  { icon: Clock, title: "60 seconds", desc: "Five quick questions" },
-  { icon: Sparkles, title: "Instant range", desc: "Price and timeline" },
+  { icon: Sparkles, title: "AI scoping", desc: "Describe it, we fill the rest" },
+  { icon: MapPin, title: "Local pricing", desc: "Your currency and market" },
   { icon: ShieldCheck, title: "No sign-up", desc: "No spam, no obligation" },
 ];
 
@@ -24,7 +24,7 @@ export default function EstimatePage() {
     <main className="min-h-screen bg-background">
       <PageHero
         breadcrumbs={[{ label: "Project estimator" }]}
-        eyebrow="Free · No sign-up · 60 seconds"
+        eyebrow="Free · AI-assisted · No sign-up"
         title={
           <>
             What will your product{" "}
@@ -33,7 +33,7 @@ export default function EstimatePage() {
             </span>
           </>
         }
-        subtitle="Answer 5 quick questions and get an instant price range and timeline for your project."
+        subtitle="Describe your idea in a sentence. Our AI picks the features, you adjust, and you get a price range in your currency, compared with what agencies in your region charge."
       >
         <div className="mt-2 flex flex-wrap justify-center gap-3">
           {PERKS.map((p) => (

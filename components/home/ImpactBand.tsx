@@ -54,7 +54,7 @@ export default function ImpactBand() {
       />
 
       <div className="container relative mx-auto max-w-7xl px-5">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end mb-14">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end mb-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -92,11 +92,11 @@ export default function ImpactBand() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className={`group relative p-6 sm:p-8 ${i % 2 === 1 ? "border-l" : ""} ${
+              className={`group relative p-5 min-[360px]:p-6 sm:p-8 ${i % 2 === 1 ? "border-l" : ""} ${
                 i > 1 ? "border-t lg:border-t-0" : ""
               } ${i > 0 ? "lg:border-l" : ""} border-white/10 hover:bg-white/[0.04] transition-colors`}
             >
-              <div className="text-4xl sm:text-6xl font-black tracking-tight bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent">
+              <div className="text-[2rem] min-[360px]:text-4xl sm:text-6xl font-black tracking-tight bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent">
                 {m.prefix}
                 {m.static ? m.value : <Counter to={m.value} />}
                 <span className="text-[#34E3A0]">{m.suffix}</span>

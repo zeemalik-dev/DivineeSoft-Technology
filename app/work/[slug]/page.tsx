@@ -86,7 +86,7 @@ export default async function CaseStudyPage({
             </ol>
           </nav>
 
-          <div className="grid items-start gap-10 lg:grid-cols-[1fr_340px]">
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div>
               <div className="mb-5 flex flex-wrap gap-2">
                 {isLive && (

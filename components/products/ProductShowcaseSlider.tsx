@@ -28,12 +28,12 @@ export default function ProductShowcaseSlider({
   return (
     <div className="rounded-3xl border border-border bg-card/80 p-4 shadow-2xl">
       {/* Top toggle */}
-      <div className="flex items-center justify-between mb-3 px-1">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
         <div className="flex items-center gap-1 rounded-full bg-muted p-1 border border-border">
           <button
             type="button"
             onClick={() => switchMode("featured")}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold transition-all ${
               mode === "featured"
                 ? "bg-primary text-white shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
@@ -44,7 +44,7 @@ export default function ProductShowcaseSlider({
           <button
             type="button"
             onClick={() => switchMode("app")}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold transition-all ${
               mode === "app"
                 ? "bg-primary text-white shadow-sm"
                 : "text-muted-foreground hover:text-foreground"

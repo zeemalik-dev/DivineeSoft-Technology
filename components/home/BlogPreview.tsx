@@ -1,30 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { blogPosts } from "@/lib/data";
-import { BLOG_API, BLOG_URL, mapFallbackPost, mapWpPost, type BlogPost } from "@/lib/blog";
+import { BLOG_URL, type BlogPost } from "@/lib/blog";
 import BlogCard from "@/components/blog/BlogCard";
 
-const FALLBACK: BlogPost[] = blogPosts.slice(0, 3).map(mapFallbackPost);
-
-export default function BlogPreview() {
-  const [posts, setPosts] = useState<BlogPost[]>(FALLBACK);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch(`${BLOG_API}?per_page=3&_embed`)
-      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-      .then((data) => {
-        if (!cancelled) setPosts(data.map(mapWpPost));
-      })
-      .catch((error) => console.error("Failed to fetch blog posts for homepage preview:", error));
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
+/** Posts are loaded on the server (see lib/blog-server.ts) and passed in. */
+export default function BlogPreview({ posts }: { posts: BlogPost[] }) {
   return (
     <section className="bg-background py-24">
       <div className="container mx-auto max-w-7xl px-5">

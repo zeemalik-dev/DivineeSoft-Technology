@@ -93,7 +93,7 @@ export default function SelectedWork() {
             </h2>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -114,7 +114,7 @@ export default function SelectedWork() {
             </div>
             <Link
               href="/work"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-xs font-semibold text-primary hover:border-primary/40 transition-colors"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-4 py-2.5 text-xs font-semibold text-primary hover:border-primary/40 transition-colors"
             >
               See all work <ArrowRight size={14} />
             </Link>
@@ -131,7 +131,7 @@ export default function SelectedWork() {
               >
                 <Link
                   href={`/work/${project.meta.slug}`}
-                  className="group rounded-2xl border border-border bg-card hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 overflow-hidden h-full flex flex-col"
+                  className="spotlight group rounded-2xl border border-border bg-card hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 overflow-hidden h-full flex flex-col"
                 >
                   {/* Thumbnail */}
                   <div className="aspect-[16/10] relative bg-muted overflow-hidden">

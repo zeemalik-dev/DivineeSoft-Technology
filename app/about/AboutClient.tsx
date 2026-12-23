@@ -18,13 +18,15 @@ import {
   Infinity as InfinityIcon,
   Layers,
   Dumbbell,
-  Handshake,
+  ExternalLink,
+  Quote,
   CheckCircle2,
   UserPlus,
 } from "lucide-react";
 import { team } from "@/lib/data";
 import { STATS } from "@/lib/data/stats";
 import { ABOUT_FAQS } from "@/lib/data/about";
+import { TESTIMONIALS, type Testimonial } from "@/lib/data/testimonials";
 import { openCalModal } from "@/lib/cal";
 import TrustMarquee from "@/components/home/TrustMarquee";
 import FAQSection from "@/components/ui/FAQSection";
@@ -44,7 +46,7 @@ const PROOF = [
     icon: Layers,
     name: "BarberzHub",
     kind: "Our own platform",
-    text: "A booking and business platform for barbers, active in 40+ countries and run by our team end to end.",
+    text: "A marketplace connecting barbers and shops through job discovery, booth rentals and professional profiles. Used in 40+ countries and run by our team end to end.",
   },
   {
     icon: Dumbbell,
@@ -53,10 +55,10 @@ const PROOF = [
     text: "Memberships, scheduling and operations for gyms, built and operated in-house.",
   },
   {
-    icon: Handshake,
-    name: "BarberzLink LLC",
-    kind: "US partnership · 4+ years",
-    text: "Long-term technical partner in the United States: architecture, releases, scaling and 24/7 monitoring.",
+    icon: Globe2,
+    name: "Client products worldwide",
+    kind: "10+ products shipped",
+    text: "Marketplaces, fintech, logistics, education and AI apps for clients across the US, Europe and beyond, from escrow wallets to on-demand fuel delivery.",
   },
 ];
 
@@ -79,7 +81,7 @@ const VALUES = [
   {
     icon: InfinityIcon,
     title: "Long-term evolution",
-    desc: "Go-live is the start. Like our 4+ year partnership with BarberzLink LLC, we stay on for monitoring, scaling and new releases.",
+    desc: "Go-live is the start. We run BarberzHub and GYM Pro in production ourselves, so we stay on for monitoring, scaling and new releases.",
   },
 ];
 
@@ -102,17 +104,38 @@ const CLOCKS = [
 
 const LEADER = {
   name: "Zeeshan Malik",
-  role: "Chief Executive Officer and Technical Partner",
+  role: "Founder & CEO · Software Engineer",
   image: "/team/zeeshan.png",
-  bio: "Senior technical lead and international partner at BarberzLink LLC in the United States. Zeeshan architects mobile apps, SaaS platforms, AI systems and 24/7 cloud infrastructure, and works directly with every client team.",
+  quote: "Good software starts with understanding the problem.",
+  bio: "Zeeshan is a software engineer in Lahore working with clients worldwide. He has built mobile apps, full-stack platforms, backend systems and AI-powered tools, and he likes getting close to how a business actually works before deciding what the software should do. He stays hands-on with every client, from the first conversation to production.",
+  portfolio: "https://zeeshanmalik.vercel.app",
   highlights: [
     "Founder, BarberzHub LLC",
     "Founder, GYM Pro",
-    "System architecture",
-    "BarberzLink LLC partner",
-    "Product engineering",
+    "Flutter & mobile engineering",
+    "AI engineering & RAG",
+    "Cloud & AWS",
+  ],
+  experience: [
+    { org: "DivineeSoft Technologies", what: "Product engineering across mobile, web and SaaS." },
+    { org: "Sovanza", what: "FlutterFlow development and voice AI integrations." },
+    { org: "Devsinn's Technologies", what: "Mobile development and API integration." },
   ],
 };
+
+// From Zeeshan's portfolio: products he has engineered.
+const SELECTED_WORK = [
+  { name: "BarberzHub", tag: "Marketplace" },
+  { name: "CosmoLink", tag: "Beauty network" },
+  { name: "PetroQwiq", tag: "On-demand fuel" },
+  { name: "AI Dispatching App", tag: "AI voice" },
+  { name: "GYM Pro", tag: "Gym management" },
+  { name: "WILAN Learn", tag: "Mobile learning" },
+  { name: "Escroc", tag: "Escrow & wallets" },
+  { name: "KuTaGjej", tag: "Classifieds · Albania" },
+  { name: "Ancode", tag: "Web & mobile · Italy" },
+  { name: "Tegal", tag: "AI-assisted dating" },
+];
 
 /* ───────────────────────── helpers ───────────────────────── */
 
@@ -251,7 +274,7 @@ function Hero({ now }: { now: Date | null }) {
           </ol>
         </nav>
 
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] xl:gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-16">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="mb-6">
               <StudioStatus now={now} />
@@ -261,7 +284,7 @@ function Hero({ now }: { now: Date | null }) {
             </h1>
             <p className="mb-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-xl">
               DivineeSoft Technologies is a product studio in Lahore, Pakistan, building mobile apps, SaaS platforms
-              and AI systems for founders and businesses in the US, UK and Middle East.
+              and AI systems for founders and businesses in the US, UK, Europe and the Middle East.
             </p>
             <p className="mb-9 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               Founders don&apos;t need an agency that hands over a zip file and disappears. They need a technical
@@ -372,7 +395,7 @@ function Story() {
   return (
     <section className="bg-background py-24">
       <div className="container mx-auto max-w-7xl px-5">
-        <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
           <div className="lg:sticky lg:top-32">
             <SectionHeading
               eyebrow="Our story"
@@ -386,7 +409,7 @@ function Story() {
             <motion.ul {...reveal} className="-mt-6 space-y-3">
               {[
                 "Two platforms we own and run every day",
-                "A US client partnership running for 4+ years",
+                "10+ products shipped for clients worldwide",
                 "One senior team: strategy, design, engineering, cloud",
               ].map((t) => (
                 <li key={t} className="flex items-start gap-3 text-foreground/90">
@@ -424,6 +447,145 @@ function Story() {
             ))}
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function initials(name: string) {
+  return name
+    .split(/[\s-]+/)
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
+
+function Stars({ rating }: { rating?: number }) {
+  if (!rating) return null;
+  return (
+    <div className="flex gap-0.5" role="img" aria-label={`Rated ${rating} out of 5`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star key={i} size={15} className={i < rating ? "fill-amber-400 text-amber-400" : "text-border"} />
+      ))}
+    </div>
+  );
+}
+
+function Attribution({ t, large }: { t: Testimonial; large?: boolean }) {
+  return (
+    <figcaption className="flex items-center gap-3.5">
+      <div
+        className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary to-[#34E3A0] font-black text-white ${large ? "h-14 w-14 text-base" : "h-11 w-11 text-sm"
+          }`}
+      >
+        {t.image ? <Image src={t.image} alt={t.name} fill className="object-cover" sizes="56px" /> : initials(t.name)}
+      </div>
+      <div className="min-w-0">
+        <cite className="block font-bold not-italic text-foreground">{t.name}</cite>
+        <span className="block text-xs text-muted-foreground">
+          {[t.role, t.company].filter(Boolean).join(", ")}
+          {t.country && <> · {t.country}</>}
+        </span>
+      </div>
+    </figcaption>
+  );
+}
+
+function SourceLine({ t }: { t: Testimonial }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+      {t.sourceUrl ? (
+        <a
+          href={t.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          className="inline-flex items-center gap-1 font-semibold text-[#1fb57d] hover:underline dark:text-[#34E3A0]"
+        >
+          <CheckCircle2 size={13} /> Review on {t.source} <ExternalLink size={11} />
+        </a>
+      ) : (
+        <span className="inline-flex items-center gap-1 font-semibold text-muted-foreground">
+          <CheckCircle2 size={13} /> {t.source}
+        </span>
+      )}
+      {t.projectSlug && (
+        <Link href={`/work/${t.projectSlug}`} className="font-semibold text-primary hover:underline">
+          {t.projectName ?? "See the project"} →
+        </Link>
+      )}
+    </div>
+  );
+}
+
+function Testimonials() {
+  if (TESTIMONIALS.length === 0) return null;
+  const featured = TESTIMONIALS.find((t) => t.featured) ?? TESTIMONIALS[0];
+  const rest = TESTIMONIALS.filter((t) => t !== featured);
+  const rated = TESTIMONIALS.filter((t) => t.rating);
+  const avg = rated.length ? rated.reduce((a, t) => a + (t.rating ?? 0), 0) / rated.length : 0;
+
+  return (
+    <section aria-labelledby="testimonials-title" className="relative overflow-hidden border-y border-border bg-muted/30 py-24 dark:bg-[#080910]">
+      <div className="aurora-blob pointer-events-none absolute -right-40 top-10 h-[420px] w-[420px] rounded-full bg-primary/10 blur-3xl" />
+      <div className="container relative mx-auto max-w-7xl px-5">
+        <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <motion.div {...reveal} className="max-w-3xl">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-primary">Client stories</p>
+            <h2 id="testimonials-title" className="text-3xl font-extrabold leading-[1.05] tracking-tight text-foreground sm:text-5xl">
+              In our clients&apos; <span className={GRADIENT_TEXT}>own words.</span>
+            </h2>
+          </motion.div>
+          {rated.length > 0 && (
+            <motion.div {...reveal} className="flex items-center gap-4 rounded-2xl border border-border bg-card px-5 py-4">
+              <span className="text-4xl font-black tabular-nums text-foreground">{avg.toFixed(1)}</span>
+              <span>
+                <Stars rating={Math.round(avg)} />
+                <span className="mt-1 block text-xs text-muted-foreground">
+                  from {rated.length} client review{rated.length > 1 ? "s" : ""}
+                </span>
+              </span>
+            </motion.div>
+          )}
+        </div>
+
+        {/* Featured */}
+        <motion.figure
+          {...reveal}
+          className="spotlight relative mb-6 overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-xl shadow-black/5 sm:p-12"
+        >
+          <Quote aria-hidden className="absolute right-8 top-8 h-20 w-20 text-primary/10" />
+          <Stars rating={featured.rating} />
+          <blockquote cite={featured.sourceUrl} className="relative mt-5">
+            <p className="text-xl font-semibold leading-relaxed text-foreground sm:text-2xl">&ldquo;{featured.quote}&rdquo;</p>
+          </blockquote>
+          <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <Attribution t={featured} large />
+            <SourceLine t={featured} />
+          </div>
+        </motion.figure>
+
+        {rest.length > 0 && (
+          <div className={`grid gap-5 md:grid-cols-2 ${rest.length >= 3 ? "lg:grid-cols-3" : ""}`}>
+            {rest.map((t, i) => (
+              <motion.figure
+                key={`${t.name}-${i}`}
+                {...reveal}
+                transition={{ ...reveal.transition, delay: (i % 3) * 0.08 }}
+                className="spotlight flex h-full flex-col gap-5 rounded-3xl border border-border bg-card p-7 transition-transform duration-300 hover:-translate-y-1"
+              >
+                <Stars rating={t.rating} />
+                <blockquote cite={t.sourceUrl} className="flex-1">
+                  <p className="leading-relaxed text-foreground/90">&ldquo;{t.quote}&rdquo;</p>
+                </blockquote>
+                <Attribution t={t} />
+                <div className="border-t border-border pt-4">
+                  <SourceLine t={t} />
+                </div>
+              </motion.figure>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -517,14 +679,13 @@ function WeekAndClocks({ now }: { now: Date | null }) {
                   aria-selected={active}
                   aria-controls="week-panel"
                   onClick={() => setDay(i)}
-                  className={`relative rounded-2xl border px-2 py-4 text-center transition-all sm:px-4 ${
-                    active
+                  className={`relative min-w-0 rounded-xl border px-1 py-3 text-center transition-all sm:rounded-2xl sm:px-4 sm:py-4 ${active
                       ? "border-primary bg-primary text-white shadow-lg shadow-primary/25"
                       : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
-                  }`}
+                    }`}
                 >
-                  <span className="block text-lg font-extrabold sm:text-2xl">{w.day}</span>
-                  <span className={`mt-1 block text-[10px] font-semibold uppercase tracking-wider sm:text-xs ${active ? "text-white/80" : ""}`}>
+                  <span className="block text-base font-extrabold min-[360px]:text-lg sm:text-2xl">{w.day}</span>
+                  <span className={`mt-1 block text-[8px] font-semibold uppercase leading-tight tracking-normal min-[360px]:text-[9px] sm:text-xs sm:tracking-wider ${active ? "text-white/80" : ""}`}>
                     {today === i ? "Today" : w.ritual ? "Check-in" : "Build day"}
                   </span>
                   {w.ritual && !active && (
@@ -551,9 +712,8 @@ function WeekAndClocks({ now }: { now: Date | null }) {
                 className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6"
               >
                 <span
-                  className={`inline-flex shrink-0 self-start rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
-                    WEEK[day].ritual ? "bg-[#34E3A0]/15 text-[#1fb57d] dark:text-[#34E3A0]" : "bg-primary/10 text-primary"
-                  }`}
+                  className={`inline-flex shrink-0 self-start rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${WEEK[day].ritual ? "bg-[#34E3A0]/15 text-[#1fb57d] dark:text-[#34E3A0]" : "bg-primary/10 text-primary"
+                    }`}
                 >
                   {WEEK[day].ritual ? "Client check-in" : "Build day"}
                 </span>
@@ -581,9 +741,8 @@ function WeekAndClocks({ now }: { now: Date | null }) {
                 return (
                   <li
                     key={c.city}
-                    className={`rounded-2xl border p-4 ${
-                      i === 0 ? "border-primary/40 bg-primary/5" : "border-border bg-card"
-                    } ${i === 0 ? "col-span-2 sm:col-span-1" : ""}`}
+                    className={`rounded-2xl border p-4 ${i === 0 ? "border-primary/40 bg-primary/5" : "border-border bg-card"
+                      } ${i === 0 ? "col-span-2 sm:col-span-1" : ""}`}
                   >
                     <p className="flex items-center gap-2 font-terminal text-2xl tabular-nums text-foreground">
                       {time}
@@ -614,7 +773,7 @@ function Leadership() {
         <SectionHeading eyebrow="Leadership" title="Led by an engineer, not a salesperson." />
         <motion.div
           {...reveal}
-          className="grid overflow-hidden rounded-3xl border border-border bg-card shadow-xl shadow-black/5 md:grid-cols-[0.8fr_1.2fr]"
+          className="grid overflow-hidden rounded-3xl border border-border bg-card shadow-xl shadow-black/5 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]"
         >
           <div className="relative aspect-[4/4.2] bg-muted md:aspect-auto md:min-h-[440px]">
             <Image
@@ -630,10 +789,27 @@ function Leadership() {
             <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
             <h3 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">{LEADER.name}</h3>
             <p className="mt-2 font-semibold text-primary">{LEADER.role}</p>
-            <blockquote className="mt-8 border-l-4 border-primary pl-6 text-lg leading-relaxed text-foreground/90 sm:text-xl">
-              {LEADER.bio}
+            <blockquote className="mt-8 border-l-4 border-primary pl-6 text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+              &ldquo;{LEADER.quote}&rdquo;
             </blockquote>
-            <ul className="mt-8 flex flex-wrap gap-2">
+            <p className="mt-5 leading-relaxed text-muted-foreground sm:text-lg">{LEADER.bio}</p>
+
+            <div className="mt-7">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">Experience</p>
+              <ul className="space-y-2.5">
+                {LEADER.experience.map((e) => (
+                  <li key={e.org} className="flex items-start gap-3 text-sm">
+                    <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#34E3A0]" />
+                    <span>
+                      <strong className="text-foreground">{e.org}</strong>
+                      <span className="text-muted-foreground"> · {e.what}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <ul className="mt-7 flex flex-wrap gap-2">
               {LEADER.highlights.map((h) => (
                 <li
                   key={h}
@@ -643,7 +819,33 @@ function Leadership() {
                 </li>
               ))}
             </ul>
+
+            <a
+              href={LEADER.portfolio}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex w-fit items-center gap-2 text-sm font-semibold text-primary hover:underline"
+            >
+              See Zeeshan&apos;s portfolio <ExternalLink size={14} />
+            </a>
           </div>
+        </motion.div>
+
+        <motion.div {...reveal} className="mt-10">
+          <p className="mb-4 text-center text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
+            Products our founder has engineered
+          </p>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {SELECTED_WORK.map((w) => (
+              <li
+                key={w.name}
+                className="rounded-2xl border border-border bg-card px-4 py-3 transition-colors hover:border-primary/40"
+              >
+                <p className="truncate font-bold text-foreground">{w.name}</p>
+                <p className="truncate text-xs text-muted-foreground">{w.tag}</p>
+              </li>
+            ))}
+          </ul>
         </motion.div>
       </div>
     </section>
@@ -731,10 +933,11 @@ export default function AboutClient() {
       <Hero now={now} />
       <TrustMarquee />
       <Story />
+      <Testimonials />
       <Values />
       <WeekAndClocks now={now} />
       <Leadership />
-      <Team />
+      {/* <Team /> */}
       <FAQSection
         title="What founders"
         titleHighlight="ask first."

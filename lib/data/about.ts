@@ -8,7 +8,7 @@ export const ABOUT_FAQS = [
     {
         question: "Where is DivineeSoft Technologies based?",
         answer:
-            "Our engineering studio is in Lahore, Punjab, Pakistan. We work with clients in the US, UK, Pakistan and the Middle East, with scheduled overlap hours for each time zone.",
+            "Our engineering studio is in Lahore, Punjab, Pakistan. We work with clients in the US, UK, Europe, Pakistan and the Middle East, with scheduled overlap hours for each time zone.",
     },
     {
         question: "Do I own the source code and accounts?",
@@ -28,6 +28,6 @@ export const ABOUT_FAQS = [
     {
         question: "Do you support the product after launch?",
         answer:
-            "Yes. Go-live is the start of the relationship. We provide 24/7 monitoring, scaling and new releases, the same way we have supported BarberzLink LLC for more than four years.",
+            "Yes. Go-live is the start of the relationship. We provide 24/7 monitoring, scaling and new releases, the same way we run our own products, BarberzHub and GYM Pro, in production every day.",
     },
 ] as const;

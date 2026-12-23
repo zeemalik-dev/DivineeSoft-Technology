@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ExternalLink, ArrowRight, ArrowDown } from "lucide-react";
 import { ownProducts } from "@/lib/data/products";
 import { buildMetadata } from "@/lib/seo";
 import { FadeIn } from "@/components/ui/MotionPrimitives";
@@ -31,12 +32,63 @@ export default function ProductsPage() {
             </span>
           </>
         }
-        subtitle="BarberzHub and GYM Pro are built, owned, and operated by DivineeSoft Technologies. Browse every live screen below, then imagine yours."
-        buttons={{
-          primary: { text: "Request a demo account", href: "/contact" },
-          secondary: { text: "See client work", href: "/work" },
-        }}
-      />
+        subtitle="Most agencies show mockups. We show two platforms we own and operate, live right now. Open them, click around, and judge our work before you ever talk to us."
+        buttons={null}
+      >
+        <div className="mt-10 grid w-full max-w-4xl gap-4 text-left sm:grid-cols-2">
+          {ownProducts.map((product) => (
+            <div
+              key={product.id}
+              className="spotlight group flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 shadow-xl shadow-black/5 backdrop-blur-sm transition-all hover:-translate-y-1 hover:border-primary/40"
+            >
+              <div className="relative aspect-[2/1] overflow-hidden bg-muted">
+                <Image
+                  src={product.thumbnail}
+                  alt={product.name}
+                  fill
+                  priority
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, 440px"
+                />
+                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#34E3A0]" />
+                  Live now
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <h2 className="text-lg font-extrabold text-foreground">{product.name.split(" — ")[0]}</h2>
+                <p className="mb-4 text-sm text-muted-foreground">{product.tagline}</p>
+                <div className="mt-auto flex flex-wrap gap-2">
+                  <a
+                    href={product.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-primary/90"
+                  >
+                    <ExternalLink size={13} /> Try it live
+                  </a>
+                  <a
+                    href={`#${product.id}`}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-border px-4 py-2.5 text-xs font-semibold transition-colors hover:bg-muted"
+                  >
+                    <ArrowDown size={13} /> See every screen
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-muted-foreground">
+          Want a private demo account?{" "}
+          <Link href="/contact" className="font-semibold text-primary hover:underline">
+            Request one
+          </Link>{" "}
+          · or{" "}
+          <Link href="/estimate" className="font-semibold text-primary hover:underline">
+            estimate your own product
+          </Link>
+        </p>
+      </PageHero>
 
       {/* Products */}
       <section className="py-20">
@@ -44,7 +96,8 @@ export default function ProductsPage() {
           {ownProducts.map((product, i) => (
             <FadeIn key={product.id} delay={0.05}>
               <div
-                className={`grid lg:grid-cols-2 gap-12 items-center ${
+                id={product.id}
+                className={`scroll-mt-28 grid lg:grid-cols-2 gap-12 items-center ${
                   i % 2 === 1 ? "lg:grid-flow-dense" : ""
                 }`}
               >

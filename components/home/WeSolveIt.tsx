@@ -103,7 +103,7 @@ export default function WeSolveIt() {
       <div className="pointer-events-none absolute -left-20 top-20 h-100 w-100 rounded-full " />
       <div className="pointer-events-none absolute -right-20 bottom-10 h-125 w-125ss rounded-full bg-blue-600/10 blur-3xl" />
 
-      <div className="container relative z-10 mx-auto grid gap-16 px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+      <div className="container relative z-10 mx-auto grid gap-16 px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center">
         {/* ---------------- Left column ---------------- */}
         <div className="flex max-w-160 flex-col">
           {/* small badge on top */}

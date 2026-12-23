@@ -62,9 +62,9 @@ export default function FAQsClient() {
       </PageHero>
 
       <section className="py-16">
-        <div className="container mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[260px_1fr]">
+        <div className="container mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 lg:grid-cols-[260px_minmax(0,1fr)]">
           {/* Topic nav */}
-          <nav aria-label="FAQ topics" className="self-start lg:sticky lg:top-28">
+          <nav aria-label="FAQ topics" className="min-w-0 self-start lg:sticky lg:top-28">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">Topics</p>
             <ul className="-mx-5 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:flex-col lg:px-0">
               {groups.map((g) => {
@@ -75,8 +75,8 @@ export default function FAQsClient() {
                       href={`#${g.id}`}
                       className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
                     >
-                      <Icon size={16} className="text-primary" />
-                      <span className="whitespace-nowrap">{g.title}</span>
+                      <Icon size={16} className="shrink-0 text-primary" />
+                      <span className="whitespace-nowrap lg:min-w-0 lg:truncate">{g.title}</span>
                       <span className="ml-auto rounded-full bg-muted px-2 text-[11px]">{g.items.length}</span>
                     </a>
                   </li>

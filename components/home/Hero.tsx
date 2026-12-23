@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { openCalModal } from "@/lib/cal";
+import IdeaHook from "@/components/ui/IdeaHook";
 
 function TypingText({ words }: { words: string[] }) {
   const [wordIndex, setWordIndex] = useState(0);
@@ -200,7 +201,7 @@ export default function Hero() {
       />
 
       <div className="container relative mx-auto px-5 z-10 max-w-7xl">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] xl:gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] xl:gap-16">
           {/* ── Left Column: Positioning & CTAs ── */}
           <motion.div
             initial="hidden"
@@ -210,7 +211,7 @@ export default function Hero() {
             <motion.div
               variants={fadeUp}
               custom={0}
-              className="mb-6 self-start inline-flex items-center gap-2.5 rounded-full border border-primary/25 bg-primary/8 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary shadow-sm"
+              className="mb-6 self-start inline-flex items-center gap-2.5 rounded-full border border-primary/25 bg-primary/8 px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-primary shadow-sm"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34E3A0] opacity-75" />
@@ -234,11 +235,11 @@ export default function Hero() {
             <motion.p
               variants={fadeUp}
               custom={2}
-              className="text-base sm:text-xl text-muted-foreground leading-relaxed mb-3"
+              className="text-base sm:text-lg xl:text-xl text-muted-foreground leading-relaxed mb-3"
             >
               From idea to design to App Store — we ship production{" "}
               <TypingText words={TYPEWRITER_WORDS} />
-              <br className="hidden sm:block" />
+              <br className="hidden xl:block" />
               and stay as your long-term technical partner.
             </motion.p>
 
@@ -247,42 +248,50 @@ export default function Hero() {
               custom={3}
               className="text-sm sm:text-base text-muted-foreground mb-8 max-w-xl"
             >
-              We don&apos;t just build for clients — we{" "}
-              <strong className="text-foreground">run our own live platforms</strong>{" "}
-              across 40+ countries. Zero vendor lock-in. 100% code ownership.
+              MVPs live in <strong className="text-foreground">6–10 weeks</strong>, a working demo every Friday,
+              and <strong className="text-foreground">100% code ownership</strong>. We also run our own platforms in 40+
+              countries, so we know what it takes after launch.
             </motion.p>
 
-            {/* Primary & Secondary CTA */}
+            {/* Hook: describe your idea → instant AI estimate */}
+            <motion.div variants={fadeUp} custom={4} className="mb-5">
+              <p className="mb-2.5 text-sm font-semibold text-foreground">
+                What would your app cost? Describe it and get a price range in seconds.
+              </p>
+              <IdeaHook />
+            </motion.div>
+
+            {/* Secondary actions */}
             <motion.div
               variants={fadeUp}
-              custom={4}
-              className="flex flex-wrap items-center gap-4 mb-10"
+              custom={5}
+              className="mb-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm"
             >
-              <motion.button
+              <button
                 type="button"
                 onClick={openCalendar}
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                className="group inline-flex h-13 items-center gap-2.5 rounded-full bg-gradient-to-r from-primary to-blue-600 px-7 text-sm font-semibold text-white shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/40 transition-all duration-200"
+                className="group inline-flex items-center gap-2 font-semibold text-foreground transition-colors hover:text-primary"
               >
-                <Calendar className="size-4" />
-                Book a Free Strategy Call
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </motion.button>
-
+                <Calendar className="size-4 text-primary" />
+                Book a free strategy call
+                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+              </button>
+              <span className="hidden h-4 w-px bg-border sm:inline-block" />
               <Link
                 href="/products"
-                className="inline-flex h-13 items-center gap-2 rounded-full border border-border bg-card/70 backdrop-blur-sm hover:bg-muted hover:border-primary/40 text-foreground font-semibold transition-all duration-200 hover:-translate-y-0.5 px-7 text-sm"
+                className="group inline-flex items-center gap-2 font-semibold text-foreground transition-colors hover:text-primary"
               >
-                See Live Products
+                <Smartphone className="size-4 text-primary" />
+                See our live products
+                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
               </Link>
             </motion.div>
 
             {/* Proof strip (Static SEO-friendly values + hover lift) */}
             <motion.div
               variants={fadeUp}
-              custom={5}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-border/70"
+              custom={6}
+              className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-border/70"
             >
               {PROOF.map((p) => (
                 <div
@@ -388,12 +397,12 @@ export default function Hero() {
                           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
                           {/* Top floating pills */}
-                          <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] font-semibold text-white">
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#34E3A0] animate-pulse" />
-                              {currentSlide.tag}
+                          <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                            <span className="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold text-white">
+                              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#34E3A0] animate-pulse" />
+                              <span className="truncate">{currentSlide.tag}</span>
                             </span>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-primary/90 px-3 py-1 text-[11px] font-bold text-white shadow">
+                            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-primary/90 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-bold text-white shadow">
                               {currentSlide.id === "sariea" ? (
                                 <Star size={11} className="fill-amber-400 text-amber-400" />
                               ) : (
@@ -545,13 +554,13 @@ export default function Hero() {
               {/* Bottom action strip */}
               <div className="border-t border-border px-5 py-3.5 bg-muted/20 flex items-center justify-between gap-3">
                 <span className="text-xs text-muted-foreground">
-                  Want a cost &amp; timeline breakdown?
+                  Curious what yours would cost?
                 </span>
                 <Link
                   href="/estimate"
-                  className="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
+                  className="shrink-0 whitespace-nowrap text-xs font-semibold text-primary hover:underline flex items-center gap-1"
                 >
-                  Try 60-sec Estimator <ArrowRight size={12} />
+                  Get an AI estimate <ArrowRight size={12} />
                 </Link>
               </div>
             </div>
